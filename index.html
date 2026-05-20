@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>くらしリンク不動産 | 大阪市内の賃貸・一人暮らし物件探し</title>
+<meta name="description" content="大阪市内の賃貸探しならくらしリンク不動産。天王寺・なんば・梅田エリア対応。初めての一人暮らしもLINEで気軽に相談できます。学生・新社会人歓迎。">
+<meta property="og:title" content="くらしリンク不動産 | 大阪市内の賃貸・一人暮らし物件探し">
+<meta property="og:description" content="大阪市内の賃貸探しならくらしリンク不動産。天王寺・なんば・梅田エリア対応。LINEで気軽に相談OK。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --navy: #1a2a4a;
+  --blue: #2c5282;
+  --blue-light: #3182ce;
+  --blue-pale: #ebf4ff;
+  --blue-bg: #f0f6ff;
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-700: #374151;
+  --gray-900: #111827;
+  --green-line: #06c755;
+  --orange: #f59e0b;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+
+body {
+  font-family: "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+  color: var(--gray-900);
+  background: var(--white);
+  line-height: 1.8;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 68px;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+.container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* ========== Header ========== */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gray-200);
+  height: 64px; transition: box-shadow 0.3s;
+}
+.header.scrolled { box-shadow: var(--shadow-sm); }
+
+.header-inner {
+  max-width: 1080px; margin: 0 auto; padding: 0 20px;
+  height: 64px; display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; color: var(--navy); }
+.logo-icon {
+  width: 36px; height: 36px; background: var(--navy); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.logo-icon svg { width: 22px; height: 22px; }
+.logo-text { line-height: 1.3; }
+.logo-sub { font-size: 10px; font-weight: 400; color: var(--gray-500); display: block; }
+
+.nav-desktop { display: none; gap: 24px; align-items: center; }
+.nav-desktop a { font-size: 13px; font-weight: 500; color: var(--gray-700); transition: color 0.2s; }
+.nav-desktop a:hover { color: var(--blue-light); }
+
+.hamburger {
+  display: flex; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; background: none; border: none;
+}
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: 0.3s; }
+
+.mobile-nav {
+  position: fixed; top: 64px; left: 0; right: 0; background: var(--white);
+  border-bottom: 1px solid var(--gray-200); box-shadow: var(--shadow-md);
+  transform: translateY(-100%); opacity: 0; visibility: hidden; transition: 0.3s; z-index: 99;
+  max-height: calc(100vh - 64px); overflow-y: auto;
+}
+.mobile-nav.open { transform: translateY(0); opacity: 1; visibility: visible; }
+.mobile-nav a {
+  display: block; padding: 14px 24px; font-size: 14px; font-weight: 500;
+  color: var(--gray-700); border-bottom: 1px solid var(--gray-100);
+}
+.mobile-nav a:last-child { border-bottom: none; }
+
+/* ========== Buttons ========== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 14px 28px; border-radius: 50px; font-size: 15px; font-weight: 700;
+  border: none; cursor: pointer; transition: all 0.25s; text-align: center;
+}
+.btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+.btn-primary { background: var(--white); color: var(--navy); box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+.btn-outline { background: rgba(255,255,255,0.12); color: var(--white); border: 1.5px solid rgba(255,255,255,0.5); }
+.btn-outline:hover { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.8); }
+.btn-navy { background: var(--navy); color: var(--white); box-shadow: var(--shadow-md); }
+.btn-navy:hover { background: #243756; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-green { background: var(--green-line); color: var(--white); box-shadow: var(--shadow-md); }
+.btn-green:hover { background: #05b34c; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-blue { background: var(--blue-light); color: var(--white); box-shadow: var(--shadow-md); }
+.btn-blue:hover { background: #2b6cb0; transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.btn-white-outline { background: transparent; color: var(--navy); border: 2px solid var(--gray-200); }
+.btn-white-outline:hover { border-color: var(--blue-light); color: var(--blue-light); }
+.btn-sm { padding: 10px 20px; font-size: 13px; }
+
+/* ========== Hero ========== */
+.hero {
+  margin-top: 64px;
+  background: linear-gradient(135deg, rgba(26,42,74,0.82) 0%, rgba(44,82,130,0.75) 50%, rgba(74,144,217,0.7) 100%),
+    url('https://i.postimg.cc/GR763Dz0/vitaly-gariev-HNje-5arf-Ek-unsplash.jpg') center/cover no-repeat;
+  position: relative; overflow: hidden; padding: 48px 0 40px;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; right: -30%; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%); border-radius: 50%;
+}
+.hero::after {
+  content: ''; position: absolute; bottom: -20%; left: -10%; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.04) 0%, transparent 70%); border-radius: 50%;
+}
+.hero-content { position: relative; z-index: 1; }
+.hero h1 { font-size: 24px; font-weight: 700; color: var(--white); line-height: 1.6; margin-bottom: 12px; }
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.8; margin-bottom: 24px; }
+.hero-cta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+.hero-trust {
+  display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: rgba(255,255,255,0.7);
+}
+.hero-trust span { display: flex; align-items: center; gap: 4px; }
+.hero-trust svg { width: 14px; height: 14px; }
+
+/* ========== Search Box ========== */
+.search-box {
+  background: var(--white); border-radius: var(--radius-lg); padding: 24px 20px;
+  box-shadow: var(--shadow-lg); margin-top: -32px; position: relative; z-index: 10;
+}
+.search-box h2 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.search-box h2 svg { width: 20px; height: 20px; color: var(--blue-light); }
+.search-row { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+.search-field label { display: block; font-size: 12px; font-weight: 700; color: var(--gray-700); margin-bottom: 4px; }
+.search-field select, .search-field input {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--gray-200); border-radius: var(--radius);
+  font-size: 14px; font-family: inherit; color: var(--gray-900); background: var(--white);
+  appearance: auto; transition: border-color 0.2s;
+}
+.search-field select:focus, .search-field input:focus { border-color: var(--blue-light); outline: none; }
+.search-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.search-tag {
+  font-size: 12px; padding: 5px 12px; border-radius: 50px; border: 1px solid var(--gray-200);
+  color: var(--gray-700); cursor: pointer; transition: all 0.2s; background: var(--white);
+}
+.search-tag:hover, .search-tag.active { background: var(--blue-pale); border-color: var(--blue-light); color: var(--blue); }
+.search-btn-row { display: flex; gap: 8px; }
+.search-btn-row .btn { flex: 1; }
+
+/* ========== Sections ========== */
+.section { padding: 64px 0; }
+.section-alt { background: var(--gray-50); }
+.section-blue { background: var(--blue-pale); }
+.section-header { text-align: center; margin-bottom: 40px; }
+.section-label { display: inline-block; font-size: 12px; font-weight: 700; color: var(--blue-light); letter-spacing: 0.05em; margin-bottom: 8px; }
+.section-title { font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.5; }
+.section-title::after { content: ''; display: block; width: 40px; height: 3px; background: var(--blue-light); border-radius: 2px; margin: 12px auto 0; }
+.section-desc { text-align: center; font-size: 14px; color: var(--gray-500); margin-top: 12px; line-height: 1.8; }
+
+/* ========== Property Cards ========== */
+.property-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.property-card {
+  background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); transition: all 0.25s;
+}
+.property-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.property-img {
+  height: 180px; background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+  display: flex; align-items: center; justify-content: center; color: var(--gray-400);
+  font-size: 13px; position: relative; overflow: hidden;
+}
+.property-img-inner {
+  width: 100%; height: 100%;
+  background-size: cover; background-position: center;
+  display: flex; align-items: flex-end; padding: 12px;
+}
+.property-new {
+  position: absolute; top: 12px; left: 12px;
+  background: #ef4444; color: var(--white); font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 4px;
+}
+.property-body { padding: 16px; }
+.property-price { font-size: 22px; font-weight: 700; color: var(--navy); }
+.property-price small { font-size: 13px; font-weight: 400; color: var(--gray-500); margin-left: 4px; }
+.property-name { font-size: 14px; font-weight: 700; color: var(--gray-900); margin: 4px 0 8px; }
+.property-info { font-size: 13px; color: var(--gray-500); line-height: 1.7; }
+.property-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.property-tag {
+  font-size: 11px; padding: 3px 8px; border-radius: 4px;
+  background: var(--blue-pale); color: var(--blue); font-weight: 500;
+}
+.property-actions { display: flex; gap: 8px; margin-top: 12px; }
+.property-actions .btn { flex: 1; padding: 10px; font-size: 13px; border-radius: var(--radius); }
+
+/* ========== Service Cards ========== */
+.service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.service-card {
+  background: var(--white); border-radius: var(--radius); padding: 20px 16px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); text-align: center; transition: all 0.25s;
+}
+.service-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--blue-light); }
+.service-icon {
+  width: 48px; height: 48px; background: var(--blue-pale); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+}
+.service-icon svg { width: 24px; height: 24px; color: var(--blue-light); }
+.service-card h3 { font-size: 13px; font-weight: 700; color: var(--navy); line-height: 1.5; }
+.service-card p { font-size: 12px; color: var(--gray-500); margin-top: 4px; line-height: 1.6; }
+
+/* ========== Guide Steps ========== */
+.guide-steps { display: flex; flex-direction: column; gap: 0; position: relative; }
+.guide-step {
+  display: flex; gap: 16px; position: relative; padding-bottom: 32px;
+}
+.guide-step:last-child { padding-bottom: 0; }
+.guide-step-num {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--blue-light);
+  color: var(--white); font-size: 16px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.guide-step::before {
+  content: ''; position: absolute; left: 19px; top: 40px; bottom: 0;
+  width: 2px; background: var(--gray-200);
+}
+.guide-step:last-child::before { display: none; }
+.guide-step-content { flex: 1; padding-top: 6px; }
+.guide-step-content h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+.guide-step-content p { font-size: 14px; color: var(--gray-700); line-height: 1.8; }
+
+/* ========== Guide Tips ========== */
+.tips-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 32px; }
+.tip-card {
+  background: var(--white); border-radius: var(--radius); padding: 20px;
+  border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+}
+.tip-card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.tip-card h4 svg { width: 18px; height: 18px; color: var(--blue-light); flex-shrink: 0; }
+.tip-card p { font-size: 13px; color: var(--gray-700); line-height: 1.8; }
+.tip-card ul { margin-top: 8px; }
+.tip-card li { font-size: 13px; color: var(--gray-700); padding-left: 16px; position: relative; line-height: 1.8; }
+.tip-card li::before {
+  content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px;
+  background: var(--blue-light); border-radius: 50%; opacity: 0.6;
+}
+
+/* ========== LINE Section ========== */
+.line-section {
+  background: linear-gradient(135deg, #e8fce8 0%, #f0fff0 100%);
+  border: 2px solid #c6f6c6; border-radius: var(--radius-lg);
+  padding: 32px 20px; text-align: center;
+}
+.line-section h3 { font-size: 18px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+.line-section p { font-size: 14px; color: var(--gray-700); line-height: 1.8; margin-bottom: 20px; }
+.line-features { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; text-align: left; max-width: 400px; margin-left: auto; margin-right: auto; }
+.line-feature { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray-700); }
+.line-feature svg { width: 18px; height: 18px; color: var(--green-line); flex-shrink: 0; }
+
+/* ========== Chat Support ========== */
+.chat-support-card {
+  background: var(--white); border-radius: var(--radius-lg); padding: 28px 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+}
+.chat-support-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.chat-support-card p { font-size: 14px; color: var(--gray-700); line-height: 1.8; margin-bottom: 16px; }
+.chat-support-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.chat-support-tag { font-size: 13px; padding: 6px 14px; border-radius: 50px; background: var(--blue-pale); color: var(--blue); font-weight: 500; }
+.chatbot-embed {
+  background: var(--gray-50); border: 2px dashed var(--gray-200); border-radius: var(--radius-lg);
+  padding: 40px 20px; text-align: center; color: var(--gray-500); font-size: 13px;
+  min-height: 120px; display: flex; align-items: center; justify-content: center;
+}
+
+/* ========== Voices ========== */
+.voice-grid { display: flex; flex-direction: column; gap: 20px; }
+.voice-card {
+  background: var(--white); border-radius: var(--radius-lg); padding: 24px 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+}
+.voice-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.voice-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.voice-meta .voice-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+.voice-meta .voice-attr { font-size: 12px; color: var(--gray-500); }
+.voice-stars { color: var(--orange); font-size: 14px; letter-spacing: 2px; margin-bottom: 8px; }
+.voice-text { font-size: 14px; color: var(--gray-700); line-height: 1.8; }
+
+/* ========== Staff ========== */
+.staff-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.staff-card { text-align: center; }
+.staff-avatar {
+  width: 80px; height: 80px; border-radius: 50%; background: var(--gray-100);
+  margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+}
+.staff-name { font-size: 14px; font-weight: 700; color: var(--navy); }
+.staff-role { font-size: 12px; color: var(--gray-500); margin-bottom: 4px; }
+.staff-msg { font-size: 12px; color: var(--gray-700); line-height: 1.7; }
+
+/* ========== Shop Table ========== */
+.shop-table {
+  width: 100%; border-collapse: collapse; background: var(--white);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+}
+.shop-table tr { border-bottom: 1px solid var(--gray-100); }
+.shop-table tr:last-child { border-bottom: none; }
+.shop-table th {
+  text-align: left; padding: 14px 16px; font-size: 13px; font-weight: 700;
+  color: var(--navy); background: var(--blue-pale); width: 120px; vertical-align: top;
+}
+.shop-table td { padding: 14px 16px; font-size: 14px; color: var(--gray-700); }
+.map-placeholder {
+  margin-top: 20px; background: var(--gray-100); border-radius: var(--radius-lg);
+  height: 200px; display: flex; align-items: center; justify-content: center;
+  color: var(--gray-500); font-size: 13px; border: 1px solid var(--gray-200);
+}
+
+/* ========== Area Tags ========== */
+.area-tags { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.area-tag {
+  display: inline-flex; align-items: center; gap: 4px; background: var(--white);
+  border: 1.5px solid var(--blue-light); color: var(--blue); padding: 8px 18px;
+  border-radius: 50px; font-size: 14px; font-weight: 600;
+}
+
+/* ========== FAQ ========== */
+.faq-list { display: flex; flex-direction: column; gap: 10px; }
+.faq-item {
+  background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200);
+  overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.faq-item summary {
+  padding: 16px 20px; font-size: 14px; font-weight: 700; color: var(--navy);
+  cursor: pointer; display: flex; align-items: center; gap: 10px;
+  list-style: none; transition: background 0.2s;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { background: var(--gray-50); }
+.faq-item summary::before {
+  content: 'Q'; display: flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; background: var(--blue-light); color: var(--white);
+  font-size: 12px; font-weight: 700; border-radius: 50%; flex-shrink: 0;
+}
+.faq-item summary::after {
+  content: ''; margin-left: auto; width: 10px; height: 10px;
+  border-right: 2px solid var(--gray-500); border-bottom: 2px solid var(--gray-500);
+  transform: rotate(45deg); transition: transform 0.3s; flex-shrink: 0;
+}
+.faq-item[open] summary::after { transform: rotate(-135deg); }
+.faq-answer { padding: 0 20px 16px 56px; font-size: 14px; color: var(--gray-700); line-height: 1.8; }
+
+/* ========== Final CTA ========== */
+.final-cta {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  padding: 56px 0; text-align: center; position: relative; overflow: hidden;
+}
+.final-cta::before {
+  content: ''; position: absolute; top: -40%; right: -20%; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%); border-radius: 50%;
+}
+.final-cta-content { position: relative; z-index: 1; }
+.final-cta h2 { font-size: 20px; font-weight: 700; color: var(--white); line-height: 1.6; margin-bottom: 8px; }
+.final-cta p { font-size: 14px; color: rgba(255,255,255,0.75); margin-bottom: 24px; }
+.final-cta-buttons { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+/* ========== Shop Enhanced ========== */
+.shop-intro {
+  font-size: 14px; color: var(--gray-700); line-height: 1.9; margin-bottom: 28px;
+  padding: 20px; background: var(--blue-pale); border-radius: var(--radius-lg);
+  border-left: 4px solid var(--blue-light);
+}
+.shop-badges {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px;
+}
+.shop-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; color: var(--navy); padding: 6px 14px;
+  background: var(--white); border: 1px solid var(--gray-200); border-radius: 50px;
+}
+.shop-badge svg { width: 14px; height: 14px; color: var(--blue-light); }
+.shop-access {
+  margin-top: 20px; padding: 16px; background: var(--white); border-radius: var(--radius);
+  border: 1px solid var(--gray-200);
+}
+.shop-access h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+.shop-access h4 svg { width: 16px; height: 16px; color: var(--blue-light); }
+.shop-access-list { font-size: 13px; color: var(--gray-700); line-height: 1.9; }
+.shop-access-list li { padding-left: 16px; position: relative; }
+.shop-access-list li::before {
+  content: ''; position: absolute; left: 0; top: 11px;
+  width: 6px; height: 6px; background: var(--blue-light); border-radius: 50%;
+}
+.map-enhanced {
+  margin-top: 20px; background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+  border-radius: var(--radius-lg); height: 220px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--gray-200);
+}
+.map-enhanced-inner {
+  text-align: center; z-index: 1;
+}
+.map-enhanced-pin {
+  width: 48px; height: 48px; background: var(--blue-light); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 8px;
+  box-shadow: 0 4px 12px rgba(49,130,206,0.3);
+}
+.map-enhanced-pin svg { width: 24px; height: 24px; color: var(--white); }
+.map-enhanced-label { font-size: 13px; font-weight: 700; color: var(--navy); }
+.map-enhanced-sub { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+.map-enhanced::before {
+  content: ''; position: absolute; inset: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,0,0,0.03) 40px, rgba(0,0,0,0.03) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,0,0,0.03) 40px, rgba(0,0,0,0.03) 41px);
+}
+
+/* ========== Condition Hearing ========== */
+.hearing {
+  background: linear-gradient(180deg, var(--white) 0%, var(--blue-pale) 100%);
+}
+.hearing-intro {
+  text-align: center; font-size: 14px; color: var(--gray-700); line-height: 1.9;
+  margin-bottom: 32px; max-width: 520px; margin-left: auto; margin-right: auto;
+}
+.hearing-card {
+  background: var(--white); border-radius: var(--radius-lg); padding: 28px 24px;
+  box-shadow: var(--shadow-md); border: 1px solid var(--gray-200); max-width: 640px;
+  margin: 0 auto;
+}
+.hearing-step {
+  display: none;
+}
+.hearing-step.active {
+  display: block;
+}
+.hearing-step-indicator {
+  display: flex; align-items: center; gap: 0; margin-bottom: 28px; padding: 0 4px;
+}
+.hearing-step-dot {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--gray-200);
+  color: var(--gray-400); font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  transition: all 0.3s;
+}
+.hearing-step-dot.active {
+  background: var(--blue-light); color: var(--white);
+}
+.hearing-step-dot.done {
+  background: var(--navy); color: var(--white);
+}
+.hearing-step-line {
+  flex: 1; height: 2px; background: var(--gray-200); transition: background 0.3s;
+}
+.hearing-step-line.done {
+  background: var(--navy);
+}
+.hearing-step h3 {
+  font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 4px;
+}
+.hearing-step-sub {
+  font-size: 13px; color: var(--gray-500); margin-bottom: 20px; line-height: 1.7;
+}
+.hearing-group {
+  margin-bottom: 20px;
+}
+.hearing-group:last-child {
+  margin-bottom: 0;
+}
+.hearing-label {
+  font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 6px;
+}
+.hearing-label .req {
+  font-size: 10px; background: #ef4444; color: var(--white); padding: 1px 6px;
+  border-radius: 3px; font-weight: 700;
+}
+.hearing-select {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius); font-size: 15px; font-family: inherit;
+  color: var(--gray-900); background: var(--white); appearance: auto;
+  transition: border-color 0.2s; min-height: 48px;
+}
+.hearing-select:focus { border-color: var(--blue-light); outline: none; }
+.hearing-select-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+.hearing-btn-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.hearing-btn-tag {
+  font-size: 13px; padding: 10px 16px; border-radius: 50px;
+  border: 1.5px solid var(--gray-200); color: var(--gray-700);
+  cursor: pointer; transition: all 0.2s; background: var(--white);
+  min-height: 42px; display: inline-flex; align-items: center; gap: 4px;
+  user-select: none; -webkit-user-select: none;
+}
+.hearing-btn-tag:hover { border-color: var(--blue-light); color: var(--blue); }
+.hearing-btn-tag.selected {
+  background: var(--blue-pale); border-color: var(--blue-light); color: var(--blue); font-weight: 600;
+}
+.hearing-btn-tag svg { width: 16px; height: 16px; }
+.hearing-textarea {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius); font-size: 14px; font-family: inherit;
+  color: var(--gray-900); resize: vertical; min-height: 80px; line-height: 1.7;
+  transition: border-color 0.2s;
+}
+.hearing-textarea:focus { border-color: var(--blue-light); outline: none; }
+.hearing-textarea::placeholder { color: var(--gray-400); }
+.hearing-nav {
+  display: flex; gap: 10px; margin-top: 24px;
+}
+.hearing-nav .btn { flex: 1; min-height: 48px; }
+.hearing-back-btn {
+  background: var(--white); color: var(--gray-700); border: 1.5px solid var(--gray-200);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px 20px; border-radius: 50px; font-size: 14px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; min-height: 48px; font-family: inherit;
+}
+.hearing-back-btn:hover { border-color: var(--gray-400); }
+
+/* Hearing Result */
+.hearing-result {
+  display: none;
+}
+.hearing-result.active {
+  display: block;
+}
+.hearing-result-card {
+  background: var(--white); border-radius: var(--radius-lg); padding: 24px;
+  box-shadow: var(--shadow-md); border: 1px solid var(--gray-200);
+  max-width: 640px; margin: 0 auto;
+}
+.hearing-result-title {
+  font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.hearing-result-title svg { width: 20px; height: 20px; color: var(--blue-light); }
+.hearing-result-list {
+  display: flex; flex-direction: column; gap: 0;
+  border: 1px solid var(--gray-200); border-radius: var(--radius); overflow: hidden;
+  margin-bottom: 20px;
+}
+.hearing-result-row {
+  display: flex; border-bottom: 1px solid var(--gray-100); font-size: 14px;
+}
+.hearing-result-row:last-child { border-bottom: none; }
+.hearing-result-row dt {
+  width: 100px; flex-shrink: 0; padding: 10px 12px; font-weight: 700;
+  color: var(--navy); background: var(--blue-pale); font-size: 12px;
+}
+.hearing-result-row dd {
+  flex: 1; padding: 10px 12px; color: var(--gray-700);
+}
+.hearing-result-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.hearing-result-tag {
+  font-size: 12px; padding: 3px 10px; border-radius: 4px;
+  background: var(--blue-pale); color: var(--blue); font-weight: 500;
+}
+.hearing-result-note {
+  font-size: 13px; color: var(--gray-500); line-height: 1.8; margin-bottom: 20px;
+  text-align: center;
+}
+.hearing-result-cta {
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.hearing-result-cta .btn { width: 100%; max-width: 400px; }
+.hearing-result-match {
+  margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--gray-200);
+}
+.hearing-result-match h4 {
+  font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.hearing-result-match h4 svg { width: 18px; height: 18px; color: var(--blue-light); }
+.hearing-match-cards {
+  display: grid; grid-template-columns: 1fr; gap: 12px;
+}
+.hearing-match-card {
+  display: flex; gap: 12px; padding: 12px; background: var(--gray-50);
+  border-radius: var(--radius); border: 1px solid var(--gray-200); cursor: pointer;
+  transition: all 0.2s;
+}
+.hearing-match-card:hover { border-color: var(--blue-light); box-shadow: var(--shadow-sm); }
+.hearing-match-img {
+  width: 80px; height: 64px; border-radius: 6px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--gray-200), var(--gray-100));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; color: var(--gray-400);
+}
+.hearing-match-info { flex: 1; min-width: 0; }
+.hearing-match-name {
+  font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.hearing-match-spec { font-size: 12px; color: var(--gray-500); line-height: 1.6; }
+.hearing-match-price { font-size: 15px; font-weight: 700; color: var(--navy); }
+.hearing-match-more {
+  text-align: center; margin-top: 10px;
+}
+.hearing-match-more a {
+  font-size: 13px; color: var(--blue-light); font-weight: 600;
+}
+.hearing-edit-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 13px; color: var(--blue-light); font-weight: 600;
+  cursor: pointer; background: none; border: none; padding: 4px 0;
+  font-family: inherit; margin-bottom: 16px;
+}
+.hearing-edit-btn svg { width: 14px; height: 14px; }
+.hearing-beginner-tips {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+  justify-content: center;
+}
+.hearing-beginner-tip {
+  font-size: 12px; color: var(--gray-500); display: flex; align-items: center; gap: 4px;
+}
+.hearing-beginner-tip svg { width: 14px; height: 14px; color: var(--green-line); flex-shrink: 0; }
+
+@media (min-width: 480px) {
+  .hearing-match-cards { grid-template-columns: 1fr 1fr; }
+}
+
+/* ========== Footer ========== */
+.footer { background: var(--gray-900); color: rgba(255,255,255,0.65); padding: 0; font-size: 13px; }
+.footer-cta-bar {
+  background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%);
+  padding: 40px 0; text-align: center;
+}
+.footer-cta-bar h3 { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.footer-cta-bar p { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 20px; }
+.footer-cta-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.footer-main { padding: 40px 0 0; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-bottom: 28px; }
+.footer-brand { }
+.footer-brand-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.footer-brand-logo-icon {
+  width: 32px; height: 32px; background: rgba(255,255,255,0.1); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+}
+.footer-brand-logo-icon svg { width: 18px; height: 18px; }
+.footer-brand-name { font-size: 16px; font-weight: 700; color: var(--white); }
+.footer-brand-desc { font-size: 12px; line-height: 1.8; color: rgba(255,255,255,0.55); margin-bottom: 12px; }
+.footer-brand-info { font-size: 12px; line-height: 2; color: rgba(255,255,255,0.5); }
+.footer-nav { }
+.footer-nav-title { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.05em; margin-bottom: 12px; }
+.footer-nav-list { display: flex; flex-direction: column; gap: 8px; }
+.footer-nav-list a { font-size: 13px; color: rgba(255,255,255,0.6); transition: color 0.2s; display: inline-block; }
+.footer-nav-list a:hover { color: rgba(255,255,255,0.95); }
+.footer-bottom {
+  padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center;
+}
+.footer-legal { font-size: 11px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+.footer-copy { font-size: 11px; color: rgba(255,255,255,0.3); }
+.footer-portfolio-note {
+  font-size: 10px; color: rgba(255,255,255,0.25); margin-top: 8px; line-height: 1.6;
+  padding: 8px 12px; border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius);
+}
+
+@media (min-width: 640px) {
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+  .footer-cta-btns { flex-direction: row; justify-content: center; }
+  .footer-bottom { flex-direction: row; justify-content: space-between; }
+}
+
+/* ========== Fixed Bottom CTA ========== */
+.fixed-bottom {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--gray-200); padding: 10px 16px; z-index: 90;
+  display: flex; gap: 8px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.fixed-bottom .btn {
+  flex: 1; padding: 14px 8px; font-size: 14px; font-weight: 700;
+  border-radius: 10px; gap: 6px; min-height: 48px;
+}
+.fixed-bottom .btn svg { width: 18px; height: 18px; }
+
+/* ========== Responsive ========== */
+@media (min-width: 480px) {
+  .search-row { grid-template-columns: repeat(2, 1fr); }
+  .tips-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 640px) {
+  .hero { padding: 60px 0 48px; }
+  .hero h1 { font-size: 30px; }
+  .hero-cta { flex-direction: row; }
+  .section { padding: 80px 0; }
+  .service-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .property-grid { grid-template-columns: repeat(2, 1fr); }
+  .voice-grid { flex-direction: row; }
+  .voice-card { flex: 1; }
+  .final-cta-buttons { flex-direction: row; justify-content: center; }
+  .staff-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .hero { padding: 80px 0 60px; }
+  .hero h1 { font-size: 34px; }
+  .hero-sub { font-size: 16px; }
+  .section-title { font-size: 26px; }
+  .search-row { grid-template-columns: repeat(3, 1fr); }
+  .tips-grid { grid-template-columns: repeat(2, 1fr); }
+  .map-placeholder { height: 280px; }
+}
+
+@media (min-width: 900px) {
+  .tips-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .nav-desktop { display: flex; }
+  .hamburger { display: none; }
+  .fixed-bottom { display: none; }
+  body { padding-bottom: 0; }
+  .property-grid { grid-template-columns: repeat(3, 1fr); }
+  .service-grid { grid-template-columns: repeat(4, 1fr); }
+  .search-row { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ========== Mobile Optimizations ========== */
+@media (max-width: 767px) {
+  body { padding-bottom: 76px; font-size: 14px; }
+
+  /* Header */
+  .header { height: 56px; }
+  .header-inner { height: 56px; padding: 0 16px; }
+  .logo { gap: 8px; font-size: 14px; }
+  .logo-icon { width: 32px; height: 32px; border-radius: 7px; }
+  .logo-icon svg { width: 18px; height: 18px; }
+  .logo-sub { font-size: 9px; }
+  html { scroll-padding-top: 64px; }
+  .mobile-nav { top: 56px; }
+
+  /* Hero */
+  .hero { margin-top: 56px; padding: 36px 0 32px; }
+  .hero h1 { font-size: 21px; line-height: 1.55; margin-bottom: 10px; }
+  .hero-sub { font-size: 13px; line-height: 1.7; margin-bottom: 20px; }
+  .hero-cta { gap: 8px; }
+  .hero-cta .btn { padding: 13px 20px; font-size: 14px; width: 100%; }
+  .hero-trust { gap: 8px; font-size: 11px; }
+  .hero-trust span { gap: 3px; }
+  .hero-trust svg { width: 12px; height: 12px; }
+
+  /* Search */
+  .search-box { padding: 20px 16px; margin-top: -24px; border-radius: var(--radius); }
+  .search-box h2 { font-size: 15px; margin-bottom: 14px; }
+  .search-field select, .search-field input { padding: 12px; font-size: 15px; min-height: 46px; }
+  .search-tags { gap: 6px; }
+  .search-tag { padding: 7px 14px; font-size: 13px; min-height: 36px; display: inline-flex; align-items: center; }
+  .search-btn-row { flex-direction: column; gap: 8px; }
+  .search-btn-row .btn { width: 100%; min-height: 48px; font-size: 15px; }
+
+  /* Sections */
+  .section { padding: 48px 0; }
+  .section-header { margin-bottom: 28px; }
+  .section-title { font-size: 20px; }
+  .section-desc { font-size: 13px; }
+
+  /* Property cards */
+  .property-grid { grid-template-columns: 1fr; gap: 16px; }
+  .property-img { height: 200px; }
+  .property-body { padding: 14px; }
+  .property-price { font-size: 20px; }
+  .property-name { font-size: 15px; }
+  .property-info { font-size: 13px; }
+  .property-tags { gap: 5px; }
+  .property-tag { font-size: 11px; padding: 4px 10px; }
+  .property-actions { gap: 8px; }
+  .property-actions .btn { min-height: 44px; font-size: 14px; padding: 12px; }
+
+  /* Service cards */
+  .service-grid { gap: 10px; }
+  .service-card { padding: 16px 12px; }
+  .service-icon { width: 42px; height: 42px; margin-bottom: 8px; }
+  .service-card h3 { font-size: 12px; }
+  .service-card p { font-size: 11px; }
+
+  /* Guide */
+  .guide-step-content h3 { font-size: 15px; }
+  .guide-step-content p { font-size: 13px; }
+  .tip-card { padding: 16px; }
+  .tip-card h4 { font-size: 13px; }
+  .tip-card li { font-size: 12px; }
+
+  /* LINE section */
+  .line-section { padding: 24px 16px; }
+  .line-section h3 { font-size: 17px; }
+  .line-section p { font-size: 13px; }
+  .line-section .btn { width: 100%; min-height: 48px; font-size: 15px; }
+
+  /* Chat */
+  .chat-support-card { padding: 20px 16px; }
+  .chat-support-card h3 { font-size: 15px; }
+  .chat-support-tag { font-size: 12px; padding: 6px 12px; min-height: 32px; display: inline-flex; align-items: center; }
+  .chatbot-embed { min-height: 150px; padding: 32px 16px; }
+
+  /* Voices */
+  .voice-grid { gap: 14px; }
+  .voice-card { padding: 20px 16px; }
+  .voice-text { font-size: 13px; }
+
+  /* Staff */
+  .staff-grid { grid-template-columns: 1fr; gap: 20px; }
+  .staff-grid { gap: 12px; }
+  .staff-card {
+    text-align: center;
+    background: var(--white); padding: 20px 16px; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+  }
+  .staff-avatar { width: 60px; height: 60px; margin: 0 auto 10px; font-size: 26px; }
+  .staff-role { font-size: 11px; }
+  .staff-name { font-size: 15px; }
+  .staff-msg { font-size: 13px; line-height: 1.7; }
+
+  /* Area tags */
+  .area-tags { gap: 8px; }
+  .area-tag { padding: 8px 14px; font-size: 13px; }
+
+  /* Shop */
+  .shop-table th { padding: 10px 12px; font-size: 12px; width: 90px; }
+  .shop-table td { padding: 10px 12px; font-size: 13px; }
+  .map-placeholder { height: 180px; }
+
+  /* FAQ */
+  .faq-item summary { padding: 14px 16px; font-size: 14px; min-height: 52px; }
+  .faq-answer { padding: 0 16px 14px 48px; font-size: 13px; }
+
+  /* Final CTA */
+  .final-cta { padding: 40px 0; }
+  .final-cta h2 { font-size: 18px; }
+  .final-cta p { font-size: 13px; }
+  .final-cta-buttons .btn { width: 100%; min-height: 48px; }
+
+  /* Footer */
+  .footer { padding: 32px 0 20px; font-size: 12px; }
+  .footer-info { font-size: 12px; }
+
+  /* Listing section */
+  .listing-grid { grid-template-columns: 1fr; }
+  .listing-card-img { height: 180px; }
+  .listing-card-body { padding: 12px 14px; }
+  .listing-card-rent { font-size: 19px; }
+  .listing-card-fees { font-size: 11px; }
+  .listing-card-name { font-size: 14px; }
+  .listing-card-specs { font-size: 12px; }
+  .listing-card-tag { font-size: 11px; padding: 3px 9px; }
+  .listing-card-actions { gap: 8px; }
+  .listing-card-actions .btn { min-height: 44px; font-size: 13px; padding: 11px 6px; }
+  .listing-conditions { gap: 5px; }
+  .listing-cond-tag { font-size: 11px; padding: 5px 10px; }
+  .listing-sort select { font-size: 13px; padding: 8px 10px; min-height: 36px; }
+  .listing-bottom-cta { padding: 24px 16px; }
+  .listing-bottom-cta h3 { font-size: 15px; }
+  .listing-bottom-cta-btns .btn { width: 100%; min-height: 48px; }
+
+  /* Hearing */
+  .hearing-intro { font-size: 13px; margin-bottom: 24px; }
+  .hearing-intro br { display: none; }
+  .hearing-card { padding: 20px 16px; }
+  .hearing-step h3 { font-size: 16px; }
+  .hearing-step-sub { font-size: 12px; }
+  .hearing-select { font-size: 15px; min-height: 48px; }
+  .hearing-btn-tag { font-size: 13px; padding: 10px 14px; min-height: 44px; }
+  .hearing-textarea { font-size: 14px; min-height: 90px; }
+  .hearing-nav { flex-direction: column; gap: 8px; }
+  .hearing-nav .btn { min-height: 52px; font-size: 15px; }
+  .hearing-back-btn { min-height: 48px; width: 100%; }
+  .hearing-result-card { padding: 20px 16px; }
+  .hearing-result-row dt { width: 80px; font-size: 11px; padding: 8px 8px; }
+  .hearing-result-row dd { font-size: 13px; padding: 8px 10px; }
+  .hearing-result-cta .btn { min-height: 52px; font-size: 15px; }
+  .hearing-match-card { padding: 10px; }
+  .hearing-match-img { width: 64px; height: 52px; }
+  .hearing-match-name { font-size: 12px; }
+  .hearing-match-spec { font-size: 11px; }
+  .hearing-match-price { font-size: 14px; }
+  .hearing-beginner-tips { flex-direction: column; gap: 6px; align-items: flex-start; padding: 0 4px; }
+  .hearing-beginner-tip { font-size: 12px; }
+
+  /* Property Detail Modal */
+  .pd-gallery-main { height: 220px; }
+  .pd-thumb { height: 56px; }
+  .pd-content { padding: 16px 14px 90px; }
+  .pd-price { font-size: 26px; }
+  .pd-name { font-size: 17px; }
+  .pd-card { padding: 16px; }
+  .pd-card-title { font-size: 14px; }
+  .pd-info-table th { font-size: 11px; width: 80px; padding: 8px 6px 8px 0; }
+  .pd-info-table td { font-size: 13px; padding: 8px 0; }
+  .pd-cost-table td { font-size: 13px; padding: 8px 0; }
+  .pd-cost-table td:first-child { font-size: 12px; }
+  .pd-cost-table tr.pd-cost-total td { font-size: 15px; }
+  .pd-tag { font-size: 12px; padding: 6px 12px; }
+  .pd-nearby-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .pd-nearby-item { padding: 8px; font-size: 12px; }
+  .pd-cta-section { padding: 24px 16px; }
+  .pd-cta-buttons .btn { min-height: 48px; font-size: 14px; }
+  .pd-sticky-cta { padding: 10px 16px; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .pd-sticky-cta .btn { min-height: 46px; font-size: 14px; }
+}
+
+/* Extra small screens */
+@media (max-width: 374px) {
+  .hero h1 { font-size: 19px; }
+  .hero-sub { font-size: 12px; }
+  .section-title { font-size: 18px; }
+  .fixed-bottom .btn { font-size: 12px; padding: 12px 6px; }
+  .pd-info-table th { width: 70px; }
+}
+
+/* ========== Listing Section ========== */
+.listing-bar {
+  display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px;
+}
+.listing-conditions {
+  display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+}
+.listing-cond-tag {
+  font-size: 12px; padding: 4px 12px; border-radius: 50px;
+  background: var(--blue-pale); color: var(--blue); font-weight: 500;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.listing-cond-tag svg { width: 12px; height: 12px; }
+.listing-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 8px;
+}
+.listing-count { font-size: 14px; color: var(--gray-700); }
+.listing-count strong { font-size: 20px; font-weight: 700; color: var(--navy); }
+.listing-sort {
+  display: flex; align-items: center; gap: 6px;
+}
+.listing-sort select {
+  font-size: 12px; padding: 6px 10px; border: 1px solid var(--gray-200);
+  border-radius: var(--radius); font-family: inherit; color: var(--gray-700);
+  background: var(--white); cursor: pointer;
+}
+.listing-view-toggle {
+  display: flex; gap: 2px; margin-left: 4px;
+}
+.listing-view-btn {
+  width: 32px; height: 32px; border: 1px solid var(--gray-200); background: var(--white);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  color: var(--gray-400); transition: 0.2s;
+}
+.listing-view-btn:first-child { border-radius: 6px 0 0 6px; }
+.listing-view-btn:last-child { border-radius: 0 6px 6px 0; }
+.listing-view-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.listing-view-btn svg { width: 16px; height: 16px; }
+
+/* Listing Cards (compact) */
+.listing-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.listing-card {
+  background: var(--white); border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); transition: 0.25s;
+}
+.listing-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.listing-card-img {
+  height: 160px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.listing-card-img-bg {
+  width: 100%; height: 100%; background-size: cover; background-position: center;
+}
+.listing-card-new {
+  position: absolute; top: 10px; left: 10px;
+  background: #ef4444; color: #fff; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 4px;
+}
+.listing-card-photo-count {
+  position: absolute; bottom: 8px; right: 8px;
+  background: rgba(0,0,0,0.55); color: #fff; font-size: 10px;
+  padding: 2px 8px; border-radius: 4px;
+}
+.listing-card-body { padding: 14px 16px; }
+.listing-card-price-row {
+  display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin-bottom: 2px;
+}
+.listing-card-rent { font-size: 20px; font-weight: 700; color: var(--navy); }
+.listing-card-rent small { font-size: 12px; font-weight: 400; }
+.listing-card-fees { font-size: 11px; color: var(--gray-500); }
+.listing-card-name { font-size: 14px; font-weight: 700; color: var(--gray-900); margin: 6px 0 4px; }
+.listing-card-specs {
+  display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--gray-500); line-height: 1.8;
+}
+.listing-card-specs span { white-space: nowrap; }
+.listing-card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.listing-card-tag {
+  font-size: 10px; padding: 2px 8px; border-radius: 4px;
+  background: var(--blue-pale); color: var(--blue); font-weight: 500;
+}
+.listing-card-actions { display: flex; gap: 6px; margin-top: 12px; }
+.listing-card-actions .btn { flex: 1; padding: 9px 6px; font-size: 12px; border-radius: var(--radius); }
+.listing-card-actions .btn-detail { flex: 2; }
+
+.listing-bottom-cta {
+  background: var(--white); border-radius: var(--radius-lg); padding: 28px 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200);
+  text-align: center; margin-top: 28px;
+}
+.listing-bottom-cta h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.listing-bottom-cta p { font-size: 13px; color: var(--gray-500); line-height: 1.8; margin-bottom: 16px; }
+.listing-bottom-cta-btns { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.listing-disclaimer { font-size: 11px; color: var(--gray-400); margin-top: 20px; line-height: 1.7; text-align: center; }
+
+@media (min-width: 480px) {
+  .listing-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 640px) {
+  .listing-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+  .listing-bottom-cta-btns { flex-direction: row; justify-content: center; }
+}
+@media (min-width: 1024px) {
+  .listing-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ========== Property Detail Modal ========== */
+.pd-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(2px);
+  opacity: 0; visibility: hidden; transition: 0.3s;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.pd-overlay.open { opacity: 1; visibility: visible; }
+.pd-modal {
+  background: var(--gray-50); min-height: 100vh;
+  max-width: 800px; margin: 0 auto;
+  position: relative;
+}
+.pd-top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+}
+.pd-back {
+  background: none; border: none; cursor: pointer; padding: 4px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: 14px; font-weight: 500; color: var(--blue-light);
+}
+.pd-back svg { width: 20px; height: 20px; }
+.pd-top-title { font-size: 14px; font-weight: 700; color: var(--navy); flex: 1; }
+
+/* Gallery */
+.pd-gallery { background: var(--gray-200); }
+.pd-gallery-main {
+  height: 240px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.pd-gallery-main-img {
+  width: 100%; height: 100%; object-fit: cover;
+  background-size: cover; background-position: center;
+}
+.pd-gallery-label {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(0,0,0,0.6); color: #fff; font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 4px;
+}
+.pd-gallery-count {
+  position: absolute; bottom: 12px; right: 12px;
+  background: rgba(0,0,0,0.6); color: #fff; font-size: 11px;
+  padding: 3px 10px; border-radius: 4px;
+}
+.pd-gallery-thumbs {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+}
+.pd-thumb {
+  height: 64px; position: relative; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.pd-thumb-img {
+  width: 100%; height: 100%; object-fit: cover;
+  background-size: cover; background-position: center;
+}
+.pd-thumb-label {
+  position: absolute; bottom: 2px; left: 0; right: 0;
+  text-align: center; font-size: 9px; color: #fff; font-weight: 600;
+  background: linear-gradient(transparent, rgba(0,0,0,0.6));
+  padding: 8px 2px 3px;
+}
+.pd-thumb.active { outline: 2px solid var(--blue-light); outline-offset: -2px; }
+
+/* Content */
+.pd-content { padding: 20px 16px 100px; }
+.pd-price-row {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;
+}
+.pd-price { font-size: 28px; font-weight: 700; color: var(--navy); }
+.pd-price small { font-size: 14px; font-weight: 400; }
+.pd-mgmt { font-size: 13px; color: var(--gray-500); }
+.pd-name { font-size: 18px; font-weight: 700; color: var(--gray-900); margin: 8px 0 4px; }
+.pd-address { font-size: 13px; color: var(--gray-500); margin-bottom: 16px; }
+
+.pd-card {
+  background: var(--white); border-radius: var(--radius-lg); padding: 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); margin-bottom: 16px;
+}
+.pd-card-title {
+  font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 16px;
+  padding-bottom: 8px; border-bottom: 2px solid var(--blue-pale);
+  display: flex; align-items: center; gap: 8px;
+}
+.pd-card-title svg { width: 18px; height: 18px; color: var(--blue-light); flex-shrink: 0; }
+
+/* Info Table */
+.pd-info-table { width: 100%; }
+.pd-info-table tr { border-bottom: 1px solid var(--gray-100); }
+.pd-info-table tr:last-child { border-bottom: none; }
+.pd-info-table th {
+  text-align: left; padding: 10px 8px 10px 0; font-size: 12px; font-weight: 600;
+  color: var(--gray-500); width: 100px; vertical-align: top; white-space: nowrap;
+}
+.pd-info-table td { padding: 10px 0; font-size: 14px; color: var(--gray-900); }
+
+/* Cost Table */
+.pd-cost-table { width: 100%; }
+.pd-cost-table tr { border-bottom: 1px solid var(--gray-100); }
+.pd-cost-table tr:last-child { border-bottom: none; }
+.pd-cost-table tr.pd-cost-total { border-top: 2px solid var(--navy); border-bottom: none; }
+.pd-cost-table td {
+  padding: 10px 0; font-size: 14px; color: var(--gray-900);
+}
+.pd-cost-table td:first-child { color: var(--gray-700); font-size: 13px; }
+.pd-cost-table td:last-child { text-align: right; font-weight: 600; }
+.pd-cost-table tr.pd-cost-total td { font-size: 16px; font-weight: 700; color: var(--navy); padding-top: 14px; }
+.pd-cost-note {
+  font-size: 12px; color: var(--gray-500); margin-top: 12px; line-height: 1.7;
+  padding: 10px 12px; background: var(--blue-pale); border-radius: var(--radius);
+}
+
+/* Tags */
+.pd-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pd-tag {
+  font-size: 12px; padding: 5px 12px; border-radius: 6px;
+  background: var(--blue-pale); color: var(--blue); font-weight: 500;
+  display: flex; align-items: center; gap: 4px;
+}
+.pd-tag svg { width: 13px; height: 13px; }
+
+/* Nearby */
+.pd-nearby-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.pd-nearby-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--gray-700); padding: 8px 10px;
+  background: var(--gray-50); border-radius: var(--radius);
+}
+.pd-nearby-icon {
+  width: 28px; height: 28px; border-radius: 50%; background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pd-nearby-icon svg { width: 14px; height: 14px; color: var(--blue-light); }
+.pd-nearby-dist { font-weight: 600; color: var(--blue); white-space: nowrap; }
+
+/* CTA Area */
+.pd-cta-section {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  border-radius: var(--radius-lg); padding: 28px 20px; text-align: center;
+  margin-bottom: 16px;
+}
+.pd-cta-section h3 { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+.pd-cta-section p { font-size: 13px; color: rgba(255,255,255,0.75); margin-bottom: 20px; line-height: 1.7; }
+.pd-cta-buttons { display: flex; flex-direction: column; gap: 10px; }
+.pd-cta-buttons .btn { width: 100%; }
+
+/* Chat Link */
+.pd-chat-link {
+  background: var(--white); border-radius: var(--radius-lg); padding: 16px 20px;
+  box-shadow: var(--shadow-sm); border: 1px solid var(--gray-200); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.2s;
+}
+.pd-chat-link:hover { border-color: var(--blue-light); box-shadow: var(--shadow-md); }
+.pd-chat-link-icon {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--blue-pale);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.pd-chat-link-icon svg { width: 20px; height: 20px; color: var(--blue-light); }
+.pd-chat-link-text { font-size: 13px; color: var(--gray-700); line-height: 1.6; flex: 1; }
+.pd-chat-link-text strong { color: var(--navy); }
+.pd-chat-link-arrow { color: var(--gray-400); font-size: 18px; }
+
+/* Disclaimer */
+.pd-disclaimer {
+  font-size: 11px; color: var(--gray-400); line-height: 1.8;
+  padding: 12px 0; border-top: 1px solid var(--gray-100); margin-top: 8px;
+}
+
+/* Sticky Bottom CTA in modal */
+.pd-sticky-cta {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 210;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--gray-200); padding: 10px 16px;
+  display: none; gap: 8px; max-width: 800px; margin: 0 auto;
+}
+.pd-overlay.open .pd-sticky-cta { display: flex; }
+.pd-sticky-cta .btn { flex: 1; padding: 12px 8px; font-size: 13px; border-radius: var(--radius); }
+
+@media (min-width: 640px) {
+  .pd-gallery-main { height: 340px; }
+  .pd-thumb { height: 80px; }
+  .pd-cta-buttons { flex-direction: row; }
+  .pd-cta-buttons .btn { flex: 1; }
+  .pd-nearby-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 768px) {
+  .pd-gallery-main { height: 400px; }
+  .pd-thumb { height: 90px; }
+  .pd-content { padding: 28px 24px 100px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== Header ========== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">くらしリンク不動産</div>
+        <span class="logo-sub">大阪市内の賃貸探し</span>
+      </div>
+    </a>
+    <nav class="nav-desktop">
+      <a href="#properties">物件情報</a>
+      <a href="#hearing">条件相談</a>
+      <a href="#guide">部屋探しガイド</a>
+      <a href="#service">サービス</a>
+      <a href="#voices">お客様の声</a>
+      <a href="#shop">店舗情報</a>
+      <a href="#faq">FAQ</a>
+      <a href="#line-consult" class="btn btn-green btn-sm">LINE相談</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#search">物件を探す</a>
+  <a href="#properties">おすすめ物件</a>
+  <a href="#hearing">条件相談</a>
+  <a href="#service">サービス紹介</a>
+  <a href="#guide">部屋探しガイド</a>
+  <a href="#line-cta">LINE相談</a>
+  <a href="#chat">チャット相談</a>
+  <a href="#voices">お客様の声</a>
+  <a href="#shop">店舗情報</a>
+  <a href="#area">対応エリア</a>
+  <a href="#faq">よくある質問</a>
+</nav>
+
+<!-- ========== Hero ========== -->
+<section class="hero">
+  <div class="container hero-content">
+    <h1>初めての一人暮らしを、<br>もっと安心に。</h1>
+    <p class="hero-sub">大阪市内のお部屋探しなら、くらしリンク不動産へ。<br>LINEで気軽に相談できる、街の不動産パートナーです。</p>
+    <div class="hero-cta">
+      <a href="#line-consult" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596a.629.629 0 01-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.349 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで相談する
+      </a>
+      <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        来店・内見予約
+      </a>
+    </div>
+    <div class="hero-trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>大阪府知事(1)第63521号</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>年間相談実績 1,200件以上</span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 選ばれる理由（Trust Numbers） ========== -->
+<section class="section" style="padding:48px 0 32px;">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center;">
+      <div>
+        <div style="font-size:32px;font-weight:700;color:var(--blue-light);line-height:1.2;">1,200<span style="font-size:14px;font-weight:400;">件+</span></div>
+        <div style="font-size:12px;color:var(--gray-500);margin-top:4px;">年間ご相談実績</div>
+      </div>
+      <div>
+        <div style="font-size:32px;font-weight:700;color:var(--blue-light);line-height:1.2;">98<span style="font-size:14px;font-weight:400;">%</span></div>
+        <div style="font-size:12px;color:var(--gray-500);margin-top:4px;">入居者満足度</div>
+      </div>
+      <div>
+        <div style="font-size:32px;font-weight:700;color:var(--blue-light);line-height:1.2;">LINE<span style="font-size:14px;font-weight:400;">対応</span></div>
+        <div style="font-size:12px;color:var(--gray-500);margin-top:4px;">来店不要で相談OK</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== お知らせ ========== -->
+<section style="padding:0 0 16px;">
+  <div class="container">
+    <div style="background:var(--blue-pale);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:13px;">
+      <span style="background:var(--navy);color:var(--white);font-size:11px;font-weight:700;padding:2px 10px;border-radius:4px;white-space:nowrap;">お知らせ</span>
+      <span style="color:var(--gray-700);">6月の入居相談受付中！初期費用を抑えたい方向けのキャンペーン実施中。<a href="#line-consult" style="color:var(--blue-light);font-weight:600;margin-left:4px;">詳しくはLINEで →</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Search Box ========== -->
+<div class="container" id="search">
+  <div class="search-box">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      お部屋を探す
+    </h2>
+    <div class="search-row">
+      <div class="search-field">
+        <label>エリア</label>
+        <select>
+          <option>エリアを選択</option>
+          <option>天王寺・阿倍野</option>
+          <option>なんば・浪速区</option>
+          <option>梅田・北区</option>
+          <option>西成区</option>
+          <option>東住吉・平野</option>
+          <option>その他 大阪市内</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>家賃上限</label>
+        <select>
+          <option>上限なし</option>
+          <option>〜4万円</option>
+          <option>〜5万円</option>
+          <option>〜6万円</option>
+          <option>〜7万円</option>
+          <option>〜8万円</option>
+          <option>〜10万円</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>間取り</label>
+        <select>
+          <option>指定なし</option>
+          <option>ワンルーム</option>
+          <option>1K</option>
+          <option>1DK</option>
+          <option>1LDK</option>
+          <option>2K・2DK</option>
+          <option>2LDK〜</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>駅徒歩</label>
+        <select>
+          <option>指定なし</option>
+          <option>5分以内</option>
+          <option>10分以内</option>
+          <option>15分以内</option>
+        </select>
+      </div>
+    </div>
+    <div class="search-tags">
+      <span class="search-tag">敷金礼金なし</span>
+      <span class="search-tag">学生向け</span>
+      <span class="search-tag">新社会人向け</span>
+      <span class="search-tag">オートロック</span>
+      <span class="search-tag">駅近</span>
+      <span class="search-tag">ペット相談可</span>
+      <span class="search-tag">家具家電付き</span>
+    </div>
+    <div class="search-btn-row">
+      <a href="#listing" class="btn btn-navy" style="flex:2;">この条件で検索</a>
+      <a href="#line-consult" class="btn btn-green" style="flex:1;">LINE相談</a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== おすすめ物件 ========== -->
+<section class="section" id="properties">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">PICKUP</span>
+      <h2 class="section-title">おすすめ物件</h2>
+      <p class="section-desc">スタッフが厳選した、初めての一人暮らしにおすすめの物件です。</p>
+    </div>
+    <div class="property-grid">
+
+      <div class="property-card">
+        <div class="property-img">
+          <div class="property-img-inner" style="background:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop') center/cover no-repeat;position:relative;">
+            <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;">写真 1/5</span>
+            <span class="property-new">NEW</span>
+          </div>
+        </div>
+        <div class="property-body">
+          <div class="property-price">4.5<small>万円</small> <small style="color:var(--gray-400)">/ 管理費 3,000円</small></div>
+          <div class="property-name">グランメゾン天王寺</div>
+          <div class="property-info">1K / 25.3㎡ / 3階<br>JR天王寺駅 徒歩6分 / 築5年</div>
+          <div class="property-tags">
+            <span class="property-tag">オートロック</span>
+            <span class="property-tag">駅近</span>
+            <span class="property-tag">学生向け</span>
+          </div>
+          <div class="property-actions">
+            <button class="btn btn-navy" onclick="openPdModal('グランメゾン天王寺')" style="flex:2;">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green" style="flex:1;">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="property-img">
+          <div class="property-img-inner" style="background:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop') center/cover no-repeat;position:relative;">
+            <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;">写真 1/4</span>
+          </div>
+        </div>
+        <div class="property-body">
+          <div class="property-price">5.2<small>万円</small> <small style="color:var(--gray-400)">/ 管理費 5,000円</small></div>
+          <div class="property-name">リヴェール阿倍野</div>
+          <div class="property-info">1K / 28.1㎡ / 7階<br>地下鉄阿倍野駅 徒歩4分 / 築3年</div>
+          <div class="property-tags">
+            <span class="property-tag">敷金礼金なし</span>
+            <span class="property-tag">新社会人向け</span>
+            <span class="property-tag">宅配BOX</span>
+          </div>
+          <div class="property-actions">
+            <a href="#line-consult" class="btn btn-green">LINEで相談</a>
+            <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-white-outline">内見予約</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="property-img">
+          <div class="property-img-inner" style="background:url('https://images.unsplash.com/photo-1585128792103-0b591f96512e?w=600&h=400&fit=crop') center/cover no-repeat;position:relative;">
+            <span style="position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,0.5);color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;">写真 1/3</span>
+            <span class="property-new">NEW</span>
+          </div>
+        </div>
+        <div class="property-body">
+          <div class="property-price">3.8<small>万円</small> <small style="color:var(--gray-400)">/ 管理費 2,000円</small></div>
+          <div class="property-name">コーポ南田辺</div>
+          <div class="property-info">ワンルーム / 20.5㎡ / 2階<br>JR南田辺駅 徒歩3分 / 築12年</div>
+          <div class="property-tags">
+            <span class="property-tag">家賃4万以下</span>
+            <span class="property-tag">学生向け</span>
+            <span class="property-tag">家具家電付き</span>
+          </div>
+          <div class="property-actions">
+            <a href="#line-consult" class="btn btn-green">LINEで相談</a>
+            <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-white-outline">内見予約</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div style="text-align:center;margin-top:28px;">
+      <a href="#listing" class="btn btn-navy">物件一覧をもっと見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 物件一覧（検索結果風） ========== -->
+<section class="section section-alt" id="listing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">PROPERTY LIST</span>
+      <h2 class="section-title">物件一覧</h2>
+      <p class="section-desc">大阪市内・一人暮らし向けの物件を表示しています</p>
+    </div>
+
+    <!-- 検索条件 + 並び替え -->
+    <div class="listing-bar">
+      <div class="listing-conditions">
+        <span class="listing-cond-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/></svg>大阪市内</span>
+        <span class="listing-cond-tag">〜6万円</span>
+        <span class="listing-cond-tag">1R・1K</span>
+        <span class="listing-cond-tag">駅徒歩10分以内</span>
+        <span class="listing-cond-tag">学生・新社会人向け</span>
+      </div>
+      <div class="listing-meta">
+        <div class="listing-count">該当 <strong>8</strong> 件</div>
+        <div class="listing-sort">
+          <select id="listingSort">
+            <option>おすすめ順</option>
+            <option>家賃が安い順</option>
+            <option>駅徒歩が近い順</option>
+            <option>築浅順</option>
+          </select>
+          <div class="listing-view-toggle">
+            <button class="listing-view-btn active" title="カード表示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+            <button class="listing-view-btn" title="リスト表示"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 物件カード一覧 -->
+    <div class="listing-grid" id="listingGrid">
+
+      <!-- 1. グランメゾン天王寺 -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-new">NEW</span>
+          <span class="listing-card-photo-count">5枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">4.5<small>万円</small></span>
+            <span class="listing-card-fees">管理費3,000円 / 敷金なし / 礼金1ヶ月</span>
+          </div>
+          <div class="listing-card-name">グランメゾン天王寺</div>
+          <div class="listing-card-specs">
+            <span>1K / 25.3㎡</span>
+            <span>3階</span>
+            <span>JR天王寺駅 徒歩6分</span>
+            <span>築5年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">オートロック</span>
+            <span class="listing-card-tag">駅近</span>
+            <span class="listing-card-tag">学生向け</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('グランメゾン天王寺')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. リヴェール阿倍野 -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-photo-count">4枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">5.2<small>万円</small></span>
+            <span class="listing-card-fees">管理費5,000円 / 敷金なし / 礼金なし</span>
+          </div>
+          <div class="listing-card-name">リヴェール阿倍野</div>
+          <div class="listing-card-specs">
+            <span>1K / 28.1㎡</span>
+            <span>7階</span>
+            <span>地下鉄阿倍野駅 徒歩4分</span>
+            <span>築3年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">敷金礼金なし</span>
+            <span class="listing-card-tag">新社会人向け</span>
+            <span class="listing-card-tag">宅配BOX</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('リヴェール阿倍野')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. コーポ南田辺 -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1585128792103-0b591f96512e?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-new">NEW</span>
+          <span class="listing-card-photo-count">3枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">3.8<small>万円</small></span>
+            <span class="listing-card-fees">管理費2,000円 / 敷金1ヶ月 / 礼金なし</span>
+          </div>
+          <div class="listing-card-name">コーポ南田辺</div>
+          <div class="listing-card-specs">
+            <span>1R / 20.5㎡</span>
+            <span>2階</span>
+            <span>JR南田辺駅 徒歩3分</span>
+            <span>築12年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">家賃4万以下</span>
+            <span class="listing-card-tag">学生向け</span>
+            <span class="listing-card-tag">家具家電付き</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('コーポ南田辺')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. アーバンハイツなんば -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1628592102751-ba83b0314276?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-photo-count">4枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">5.8<small>万円</small></span>
+            <span class="listing-card-fees">管理費6,000円 / 敷金1ヶ月 / 礼金1ヶ月</span>
+          </div>
+          <div class="listing-card-name">アーバンハイツなんば</div>
+          <div class="listing-card-specs">
+            <span>1K / 26.7㎡</span>
+            <span>5階</span>
+            <span>なんば駅 徒歩8分</span>
+            <span>築6年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">オートロック</span>
+            <span class="listing-card-tag">駅近</span>
+            <span class="listing-card-tag">バストイレ別</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('アーバンハイツなんば')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. メゾン梅田北 -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1658288644949-4c09a9b30435?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-photo-count">5枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">6.1<small>万円</small></span>
+            <span class="listing-card-fees">管理費7,000円 / 敷金1ヶ月 / 礼金1ヶ月</span>
+          </div>
+          <div class="listing-card-name">メゾン梅田北</div>
+          <div class="listing-card-specs">
+            <span>1K / 27.2㎡</span>
+            <span>8階</span>
+            <span>梅田駅 徒歩10分</span>
+            <span>築4年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">新社会人向け</span>
+            <span class="listing-card-tag">バストイレ別</span>
+            <span class="listing-card-tag">独立洗面台</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('メゾン梅田北')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. ハイツ昭和町 -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1660150912348-9c1b47581e7b?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-photo-count">3枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">4.2<small>万円</small></span>
+            <span class="listing-card-fees">管理費3,000円 / 敷金なし / 礼金なし</span>
+          </div>
+          <div class="listing-card-name">ハイツ昭和町</div>
+          <div class="listing-card-specs">
+            <span>1R / 21.8㎡</span>
+            <span>4階</span>
+            <span>昭和町駅 徒歩5分</span>
+            <span>築10年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">学生向け</span>
+            <span class="listing-card-tag">初期費用相談可</span>
+            <span class="listing-card-tag">敷金礼金なし</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('ハイツ昭和町')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. セレーノ玉造 -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1617160228916-76666f1683cc?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-photo-count">4枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">5.0<small>万円</small></span>
+            <span class="listing-card-fees">管理費4,000円 / 敷金1ヶ月 / 礼金なし</span>
+          </div>
+          <div class="listing-card-name">セレーノ玉造</div>
+          <div class="listing-card-specs">
+            <span>1K / 24.9㎡</span>
+            <span>6階</span>
+            <span>玉造駅 徒歩7分</span>
+            <span>築8年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">女性におすすめ</span>
+            <span class="listing-card-tag">オートロック</span>
+            <span class="listing-card-tag">2階以上</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('セレーノ玉造')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. ライフステージ新今宮 -->
+      <div class="listing-card">
+        <div class="listing-card-img">
+          <div class="listing-card-img-bg" style="background:url('https://images.unsplash.com/photo-1701789668339-140f67db12df?w=600&h=400&fit=crop') center/cover no-repeat;"></div>
+          <span class="listing-card-photo-count">3枚</span>
+        </div>
+        <div class="listing-card-body">
+          <div class="listing-card-price-row">
+            <span class="listing-card-rent">4.0<small>万円</small></span>
+            <span class="listing-card-fees">管理費3,000円 / 敷金なし / 礼金1ヶ月</span>
+          </div>
+          <div class="listing-card-name">ライフステージ新今宮</div>
+          <div class="listing-card-specs">
+            <span>1R / 22.0㎡</span>
+            <span>3階</span>
+            <span>新今宮駅 徒歩5分</span>
+            <span>築11年</span>
+          </div>
+          <div class="listing-card-tags">
+            <span class="listing-card-tag">家賃重視</span>
+            <span class="listing-card-tag">駅近</span>
+            <span class="listing-card-tag">インターネット対応</span>
+          </div>
+          <div class="listing-card-actions">
+            <button class="btn btn-navy btn-detail" onclick="openPdModal('ライフステージ新今宮')">詳細を見る</button>
+            <a href="#line-consult" class="btn btn-green">LINE</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 下部CTA -->
+    <div class="listing-bottom-cta">
+      <h3>掲載していない物件もご紹介できます</h3>
+      <p>希望条件を送っていただければ、スタッフが条件に合う物件をお探しします。<br>ポータルサイトに載っていない物件も多数取り扱い中です。</p>
+      <div class="listing-bottom-cta-btns">
+        <a href="#line-consult" class="btn btn-green" style="min-width:220px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          希望条件をLINEで送る
+        </a>
+        <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-white-outline" style="min-width:220px;">
+          条件を整理して相談する
+        </a>
+      </div>
+    </div>
+
+    <p class="listing-disclaimer">
+      掲載情報はデモ用です。空室状況・条件は変動する場合があります。最新情報はLINEまたは店舗へお問い合わせください。
+    </p>
+  </div>
+</section>
+
+<!-- ========== 条件ヒアリング ========== -->
+<section class="section hearing" id="hearing">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">CONSULTATION</span>
+      <h2 class="section-title">お部屋探し相談</h2>
+    </div>
+    <p class="hearing-intro">
+      希望条件を整理してからご相談いただくことで、<br>条件に近い物件をスムーズにご案内できます。<br>
+      <strong>まだ条件が曖昧でも大丈夫です。</strong>スタッフが一緒に整理します。
+    </p>
+
+    <!-- ステップフォーム -->
+    <div class="hearing-card" id="hearingForm">
+      <div class="hearing-step-indicator">
+        <div class="hearing-step-dot active" data-step="1">1</div>
+        <div class="hearing-step-line"></div>
+        <div class="hearing-step-dot" data-step="2">2</div>
+        <div class="hearing-step-line"></div>
+        <div class="hearing-step-dot" data-step="3">3</div>
+      </div>
+
+      <!-- Step 1: 基本条件 -->
+      <div class="hearing-step active" data-step="1">
+        <h3>基本条件を教えてください</h3>
+        <p class="hearing-step-sub">おおまかで大丈夫です。あとから変更もできます。</p>
+
+        <div class="hearing-group">
+          <div class="hearing-label">希望エリア <span class="req">必須</span></div>
+          <select class="hearing-select" id="hArea">
+            <option value="">エリアを選択</option>
+            <option value="天王寺・阿倍野">天王寺・阿倍野</option>
+            <option value="なんば・浪速区">なんば・浪速区</option>
+            <option value="梅田・北区">梅田・北区</option>
+            <option value="西成区">西成区</option>
+            <option value="東住吉・平野">東住吉・平野</option>
+            <option value="その他 大阪市内">その他 大阪市内</option>
+            <option value="まだ決まっていない">まだ決まっていない</option>
+          </select>
+        </div>
+
+        <div class="hearing-group">
+          <div class="hearing-label">家賃の上限 <span class="req">必須</span></div>
+          <select class="hearing-select" id="hRent">
+            <option value="">家賃上限を選択</option>
+            <option value="〜3万円">〜3万円</option>
+            <option value="〜4万円">〜4万円</option>
+            <option value="〜5万円">〜5万円</option>
+            <option value="〜6万円">〜6万円</option>
+            <option value="〜7万円">〜7万円</option>
+            <option value="〜8万円">〜8万円</option>
+            <option value="〜10万円">〜10万円</option>
+            <option value="相場が分からない">相場が分からない</option>
+          </select>
+        </div>
+
+        <div class="hearing-group">
+          <div class="hearing-select-row">
+            <div>
+              <div class="hearing-label">間取り</div>
+              <select class="hearing-select" id="hLayout">
+                <option value="">指定なし</option>
+                <option value="ワンルーム">ワンルーム</option>
+                <option value="1K">1K</option>
+                <option value="1DK">1DK</option>
+                <option value="1LDK">1LDK</option>
+                <option value="2K・2DK">2K・2DK</option>
+              </select>
+            </div>
+            <div>
+              <div class="hearing-label">駅徒歩</div>
+              <select class="hearing-select" id="hWalk">
+                <option value="">指定なし</option>
+                <option value="5分以内">5分以内</option>
+                <option value="10分以内">10分以内</option>
+                <option value="15分以内">15分以内</option>
+                <option value="指定なし">こだわらない</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="hearing-nav">
+          <a class="btn btn-navy" onclick="hearingNext(2)">次へ — 入居時期・属性</a>
+        </div>
+      </div>
+
+      <!-- Step 2: 時期・属性 -->
+      <div class="hearing-step" data-step="2">
+        <h3>入居時期とご状況を教えてください</h3>
+        <p class="hearing-step-sub">ご案内のスケジュール調整に役立ちます。</p>
+
+        <div class="hearing-group">
+          <div class="hearing-label">入居希望時期 <span class="req">必須</span></div>
+          <div class="hearing-btn-tags" id="hTimingTags">
+            <span class="hearing-btn-tag" data-val="今すぐ（1〜2週間）">今すぐ</span>
+            <span class="hearing-btn-tag" data-val="来月まで">来月まで</span>
+            <span class="hearing-btn-tag" data-val="2〜3ヶ月以内">2〜3ヶ月以内</span>
+            <span class="hearing-btn-tag" data-val="半年以内">半年以内</span>
+            <span class="hearing-btn-tag" data-val="時期未定（情報収集中）">まだ未定</span>
+          </div>
+        </div>
+
+        <div class="hearing-group">
+          <div class="hearing-label">ご状況</div>
+          <div class="hearing-btn-tags" id="hStatusTags">
+            <span class="hearing-btn-tag" data-val="学生">🎓 学生</span>
+            <span class="hearing-btn-tag" data-val="新社会人">💼 新社会人</span>
+            <span class="hearing-btn-tag" data-val="社会人（転職・転勤）">社会人</span>
+            <span class="hearing-btn-tag" data-val="フリーランス">フリーランス</span>
+            <span class="hearing-btn-tag" data-val="その他">その他</span>
+          </div>
+        </div>
+
+        <div class="hearing-nav">
+          <button class="hearing-back-btn" onclick="hearingNext(1)">戻る</button>
+          <a class="btn btn-navy" onclick="hearingNext(3)" style="flex:1;">次へ — こだわり条件</a>
+        </div>
+      </div>
+
+      <!-- Step 3: こだわり条件 -->
+      <div class="hearing-step" data-step="3">
+        <h3>こだわり条件があれば選んでください</h3>
+        <p class="hearing-step-sub">複数選択OK。なくてもそのまま進めます。</p>
+
+        <div class="hearing-group">
+          <div class="hearing-label">こだわり条件（複数選択可）</div>
+          <div class="hearing-btn-tags" id="hFeatureTags">
+            <span class="hearing-btn-tag" data-val="敷金礼金なし">敷金礼金なし</span>
+            <span class="hearing-btn-tag" data-val="初期費用を抑えたい">初期費用を抑えたい</span>
+            <span class="hearing-btn-tag" data-val="オートロック">オートロック</span>
+            <span class="hearing-btn-tag" data-val="バス・トイレ別">バス・トイレ別</span>
+            <span class="hearing-btn-tag" data-val="駅近（徒歩5分以内）">駅近</span>
+            <span class="hearing-btn-tag" data-val="家具家電付き">家具家電付き</span>
+            <span class="hearing-btn-tag" data-val="女性向け物件">女性向け</span>
+            <span class="hearing-btn-tag" data-val="ペット相談可">ペット相談可</span>
+            <span class="hearing-btn-tag" data-val="宅配BOX">宅配BOX</span>
+            <span class="hearing-btn-tag" data-val="家賃重視">家賃重視</span>
+          </div>
+        </div>
+
+        <div class="hearing-group">
+          <div class="hearing-label">その他ご要望（自由記入）</div>
+          <textarea class="hearing-textarea" id="hNote" placeholder="例：職場が天王寺なので自転車圏内がいい / 2階以上希望 / ネット無料だとうれしい"></textarea>
+        </div>
+
+        <div class="hearing-nav">
+          <button class="hearing-back-btn" onclick="hearingNext(2)">戻る</button>
+          <a class="btn btn-navy" onclick="hearingSubmit()" style="flex:1;">条件を確認する</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 条件整理結果 -->
+    <div class="hearing-result" id="hearingResult">
+      <div class="hearing-result-card">
+        <button class="hearing-edit-btn" onclick="hearingEdit()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          条件を修正する
+        </button>
+        <div class="hearing-result-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          ご希望条件
+        </div>
+        <dl class="hearing-result-list" id="hearingResultList">
+        </dl>
+        <div id="hearingCostSim" style="display:none;margin-bottom:20px;padding:16px;background:var(--gray-50);border-radius:var(--radius);border:1px solid var(--gray-200);"></div>
+        <p class="hearing-result-note">この条件をもとに、スタッフが物件をお探しします。<br>LINEでそのままご相談いただけます。</p>
+        <div class="hearing-result-cta">
+          <a href="#line-consult" class="btn btn-green" id="hearingLineBtn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M12 1c-6.627 0-12 4.208-12 9.399 0 4.545 4.047 8.346 9.5 9.167.37.079.873.243.998.558.116.285.076.731.038 1.02l-.164.955c-.05.285-.227 1.115 .977.607 1.204-.508 6.5-3.831 8.865-6.559C22.077 13.986 24 11.886 24 10.399 24 5.208 18.627 1 12 1"/></svg>
+            この条件でLINEで相談する
+          </a>
+          <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-white-outline" target="_blank" rel="noopener">来店・内見予約はこちら</a>
+        </div>
+
+        <!-- おすすめ物件マッチ -->
+        <div class="hearing-result-match" id="hearingMatch">
+          <h4>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            この条件に近いおすすめ物件
+          </h4>
+          <div class="hearing-match-cards" id="hearingMatchCards">
+          </div>
+          <div class="hearing-match-more">
+            <a href="#listing" onclick="closeMobileNav&&closeMobileNav()">物件一覧をもっと見る →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hearing-beginner-tips">
+      <span class="hearing-beginner-tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        家賃相場が分からなくてもOK
+      </span>
+      <span class="hearing-beginner-tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        初期費用重視の相談も可能
+      </span>
+      <span class="hearing-beginner-tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        学生・新社会人歓迎
+      </span>
+      <span class="hearing-beginner-tip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        来店前の条件整理だけでもOK
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- ========== サービス紹介 ========== -->
+<section class="section section-alt" id="service">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">SERVICE</span>
+      <h2 class="section-title">私たちにできること</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>賃貸物件紹介</h3>
+        <p>大阪市内の豊富な物件からご希望に合う一室を</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3>一人暮らし相談</h3>
+        <p>初めてでも安心。準備から入居まで丁寧にサポート</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <h3>学生向け物件</h3>
+        <p>通学に便利で家賃を抑えた物件をご提案</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <h3>新社会人向け</h3>
+        <p>通勤アクセス重視のエリア提案と初期費用相談</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h3>初期費用相談</h3>
+        <p>敷金礼金なし物件や分割払い対応のご案内</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--green-line)"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596a.629.629 0 01-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.349 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></div>
+        <h3>LINE相談</h3>
+        <p>希望条件を送るだけ。来店前に条件整理できます</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3>内見予約</h3>
+        <p>即日内見も相談可。オンライン内見にも対応</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <h3>契約サポート</h3>
+        <p>必要書類の準備から契約手続きまでサポート</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 初めての部屋探しガイド ========== -->
+<section class="section" id="guide">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">BEGINNER'S GUIDE</span>
+      <h2 class="section-title">初めての部屋探しガイド</h2>
+      <p class="section-desc">初めての一人暮らしでも安心。お部屋探しの基本をご紹介します。</p>
+    </div>
+
+    <div class="guide-steps">
+      <div class="guide-step">
+        <div class="guide-step-num">1</div>
+        <div class="guide-step-content">
+          <h3>条件を整理する</h3>
+          <p>エリア・家賃・間取り・通勤通学時間など、希望条件を整理します。まだ具体的でなくても大丈夫。LINEで相談しながら一緒に整理できます。</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num">2</div>
+        <div class="guide-step-content">
+          <h3>物件を探す・提案を受ける</h3>
+          <p>条件に合う物件をスタッフがお探しします。ポータルサイトに載っていない物件もご紹介可能です。</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num">3</div>
+        <div class="guide-step-content">
+          <h3>内見する</h3>
+          <p>気になる物件を実際に見学します。日当たり・収納・周辺環境など、スタッフが一緒にチェックポイントをご案内します。</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num">4</div>
+        <div class="guide-step-content">
+          <h3>申し込み・審査</h3>
+          <p>気に入った物件が見つかったら申し込み。必要書類の案内や審査のサポートもお任せください。</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <div class="guide-step-num">5</div>
+        <div class="guide-step-content">
+          <h3>契約・入居</h3>
+          <p>重要事項説明を受けて契約。鍵の受け渡し、ライフラインの手続きまでご案内します。</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card" style="border-left:3px solid #ef4444;">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          よくある失敗例
+        </h4>
+        <ul>
+          <li>駅からの距離を地図だけで判断してしまう</li>
+          <li>初期費用を計算せずに申し込む</li>
+          <li>内見せずに契約してしまう</li>
+          <li>家賃だけで物件を決め、管理費を見落とす</li>
+          <li>周辺環境を昼だけ見て夜を確認しない</li>
+        </ul>
+        <p style="margin-top:8px;font-size:12px;color:var(--gray-500);">スタッフが事前にチェックポイントをお伝えします。</p>
+      </div>
+      <div class="tip-card">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          初期費用の目安
+        </h4>
+        <p>一般的に家賃の4〜6ヶ月分が目安です。</p>
+        <ul>
+          <li>敷金（0〜2ヶ月）</li>
+          <li>礼金（0〜2ヶ月）</li>
+          <li>仲介手数料（0.5〜1ヶ月）</li>
+          <li>前家賃（1ヶ月）</li>
+          <li>火災保険料（1.5〜2万円）</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          内見チェックポイント
+        </h4>
+        <ul>
+          <li>日当たり・風通し</li>
+          <li>コンセントの位置と数</li>
+          <li>収納スペースの広さ</li>
+          <li>水回りの状態</li>
+          <li>周辺のスーパー・コンビニ</li>
+          <li>夜の周辺環境</li>
+        </ul>
+      </div>
+      <div class="tip-card">
+        <h4>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          契約に必要なもの
+        </h4>
+        <ul>
+          <li>本人確認書類（免許証等）</li>
+          <li>住民票</li>
+          <li>収入証明（源泉徴収票等）</li>
+          <li>印鑑</li>
+          <li>銀行口座情報</li>
+          <li>緊急連絡先</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;">
+      <p style="font-size:14px;color:var(--gray-700);margin-bottom:16px;">分からないことがあれば、まずはLINEでお気軽にご相談ください。</p>
+      <a href="#line-consult" class="btn btn-green">LINEで相談してみる</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LINE相談 ========== -->
+<section class="section section-alt" id="line-cta">
+  <div class="container">
+    <div class="line-section">
+      <h3>LINEで気軽にお部屋相談</h3>
+      <p>まだ具体的に決まっていなくても大丈夫です。<br>希望条件を送るだけで、スタッフが条件整理からサポートします。</p>
+      <div class="line-features">
+        <div class="line-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          希望条件を送るだけで相談できる
+        </div>
+        <div class="line-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          初期費用や入居時期も相談可能
+        </div>
+        <div class="line-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          来店前に条件を整理できる
+        </div>
+        <div class="line-feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          相談だけでもOK
+        </div>
+      </div>
+      <!-- LINE URLをここに差し込んでください -->
+      <a href="#line-consult" class="btn btn-green" style="min-width:240px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596a.629.629 0 01-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.349 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで相談する
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== チャット相談 ========== -->
+<section class="section" id="chat">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">QUICK SUPPORT</span>
+      <h2 class="section-title">よくある質問にすぐ答える<br>相談チャット</h2>
+    </div>
+    <div class="chat-support-card">
+      <h3>分からないことを、その場で確認できます</h3>
+      <p>初期費用・契約の流れ・必要書類・対応エリアなど、よくあるご質問にチャットですぐにお答えします。詳しいご相談はLINEや来店でスタッフが対応します。</p>
+      <div class="chat-support-list">
+        <span class="chat-support-tag">初期費用</span>
+        <span class="chat-support-tag">契約の流れ</span>
+        <span class="chat-support-tag">必要書類</span>
+        <span class="chat-support-tag">保証人</span>
+        <span class="chat-support-tag">対応エリア</span>
+        <span class="chat-support-tag">営業時間</span>
+      </div>
+
+      <div class="chatbot-embed" id="dify-chatbot" style="flex-direction:column;gap:8px;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--blue-light)" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <span style="font-weight:600;color:var(--navy);">右下のチャットボタンからご相談ください</span>
+        <span style="font-size:12px;color:var(--gray-500);">画面右下の青いボタンをタップするとチャットが開きます。</span>
+      </div>
+
+      <div style="text-align:center;margin-top:16px;">
+        <p style="font-size:13px;color:var(--gray-500);">条件のご相談や物件探しは <a href="#line-consult" style="color:var(--green-line);font-weight:700;">LINE</a> または <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" style="color:var(--blue-light);font-weight:700;">来店予約</a> をご利用ください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== お客様の声 ========== -->
+<section class="section section-alt" id="voices">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">VOICE</span>
+      <h2 class="section-title">お客様の声</h2>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-header">
+          <div class="voice-avatar">🎓</div>
+          <div class="voice-meta">
+            <div class="voice-name">T.S さん</div>
+            <div class="voice-attr">20代 大学生 / 天王寺区</div>
+          </div>
+        </div>
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-text">初めての一人暮らしで何も分からなかったのですが、LINEで相談したら丁寧に条件を一緒に整理してくれました。内見の時もチェックポイントを教えてもらえて助かりました。</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-header">
+          <div class="voice-avatar">💼</div>
+          <div class="voice-meta">
+            <div class="voice-name">M.K さん</div>
+            <div class="voice-attr">20代 新社会人 / 阿倍野区</div>
+          </div>
+        </div>
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-text">入社前で忙しかったのですが、LINEでやりとりしながら物件を絞り込めたので助かりました。初期費用のことも丁寧に教えてもらえて安心でした。</div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-header">
+          <div class="voice-avatar">🏠</div>
+          <div class="voice-meta">
+            <div class="voice-name">Y.N さん</div>
+            <div class="voice-attr">20代 社会人 / 浪速区</div>
+          </div>
+        </div>
+        <div class="voice-stars">★★★★☆</div>
+        <div class="voice-text">地方から大阪への引っ越しで来店が難しかったのですが、オンラインで内見もできて便利でした。土地勘がない中でもエリアの特徴を詳しく教えてもらえました。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 中間LINE CTA ========== -->
+<section style="padding:0;">
+  <div class="container" style="padding-top:0;padding-bottom:0;">
+    <div style="background:linear-gradient(135deg,#e8fce8,#f0fff0);border-radius:var(--radius);padding:20px;text-align:center;border:1px solid #c6f6c6;">
+      <p style="font-size:14px;color:var(--gray-700);margin-bottom:12px;font-weight:500;">物件のこと、費用のこと、なんでもお気軽に。</p>
+      <a href="#line-consult" class="btn btn-green btn-sm">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで相談する
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== スタッフ紹介 ========== -->
+<section class="section" id="staff">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">STAFF</span>
+      <h2 class="section-title">スタッフ紹介</h2>
+    </div>
+    <div class="staff-grid">
+      <div class="staff-card">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe);font-size:0;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 00-16 0"/><path d="M14.5 5.5L16 4" opacity="0.4"/></svg></div>
+        <div class="staff-role">店長</div>
+        <div class="staff-name">山本 大輔</div>
+        <div style="font-size:11px;color:var(--blue-light);font-weight:600;margin:4px 0;">得意エリア：天王寺・阿倍野</div>
+        <div class="staff-msg">大阪での一人暮らし歴10年。エリアの特徴ならお任せください。</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);font-size:0;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 00-16 0"/><path d="M8 6c0-2 1.5-4 4-4s4 2 4 4" opacity="0.3"/></svg></div>
+        <div class="staff-role">賃貸アドバイザー</div>
+        <div class="staff-name">佐藤 美咲</div>
+        <div style="font-size:11px;color:var(--blue-light);font-weight:600;margin:4px 0;">得意エリア：なんば・浪速区</div>
+        <div class="staff-msg">女性の一人暮らしの不安に寄り添います。お気軽にどうぞ。</div>
+      </div>
+      <div class="staff-card">
+        <div class="staff-avatar" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);font-size:0;"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 00-16 0"/><path d="M9 7h6" opacity="0.3"/></svg></div>
+        <div class="staff-role">賃貸アドバイザー</div>
+        <div class="staff-name">田中 翔太</div>
+        <div style="font-size:11px;color:var(--blue-light);font-weight:600;margin:4px 0;">得意エリア：梅田・北区</div>
+        <div class="staff-msg">学生時代に大阪で引っ越し3回。初めての方の気持ちが分かります。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 対応エリア ========== -->
+<section class="section section-alt" id="area">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">AREA</span>
+      <h2 class="section-title">対応エリア</h2>
+    </div>
+    <div style="text-align:center;">
+      <div class="area-tags">
+        <span class="area-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>天王寺</span>
+        <span class="area-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>阿倍野</span>
+        <span class="area-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>なんば</span>
+        <span class="area-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>梅田</span>
+        <span class="area-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>西成</span>
+        <span class="area-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>浪速区</span>
+      </div>
+      <p style="font-size:14px;color:var(--gray-500);margin-top:16px;line-height:1.8;">上記エリアを中心に対応しています。<br>通勤・通学先に合わせたエリア相談も可能です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 店舗情報 ========== -->
+<section class="section" id="shop">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">SHOP INFO</span>
+      <h2 class="section-title">店舗情報</h2>
+    </div>
+
+    <div class="shop-intro">
+      くらしリンク不動産では、初めての一人暮らしや大阪市内へのお引越しを、物件探しから契約手続きまで丁寧にサポートしています。分からないことがあれば、来店前でもLINEで気軽にご相談いただけます。
+    </div>
+
+    <table class="shop-table">
+      <tr><th>会社名</th><td>くらしリンク不動産</td></tr>
+      <tr><th>所在地</th><td>〒543-0055 大阪府大阪市天王寺区悲田院町10-39 天王寺ビル2F</td></tr>
+      <tr><th>最寄駅</th><td>JR天王寺駅 徒歩6分 / 地下鉄谷町線 阿倍野駅 徒歩4分</td></tr>
+      <tr><th>営業時間</th><td>10:00〜19:00</td></tr>
+      <tr><th>定休日</th><td>水曜日</td></tr>
+      <tr><th>電話番号</th><td><a href="tel:06-6771-8835" style="color:var(--blue-light);font-weight:500;">06-6771-8835</a></td></tr>
+      <tr><th>対応エリア</th><td>天王寺・阿倍野・なんば・梅田・昭和町・南田辺・玉造・新今宮 周辺</td></tr>
+      <tr><th>免許番号</th><td>大阪府知事（1）第63521号</td></tr>
+      <tr><th>所属団体</th><td>公益社団法人 全国宅地建物取引業協会 会員</td></tr>
+      <tr><th>取引態様</th><td>仲介</td></tr>
+    </table>
+
+    <div class="shop-badges">
+      <span class="shop-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>宅建業免許取得</span>
+      <span class="shop-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>全宅連 会員</span>
+      <span class="shop-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>年間1,200件以上の相談実績</span>
+    </div>
+
+    <div class="shop-access">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/></svg>
+        アクセス
+      </h4>
+      <ul class="shop-access-list">
+        <li>JR天王寺駅 北口から徒歩6分</li>
+        <li>地下鉄谷町線 阿倍野駅 4番出口から徒歩4分</li>
+        <li>天王寺駅から大通り沿いにお越しいただけるため、初めての方でもご来店しやすい立地です。</li>
+      </ul>
+    </div>
+
+    <!-- 地図 -->
+    <div style="margin-top:20px;border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--gray-200);">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3281.935!2d135.5131!3d34.6467!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000de6b1c8e1c8f%3A0x7c2c28e51f4e0a9f!2z5aSp546L5a-65py1!5e0!3m2!1sja!2sjp!4v1" width="100%" height="220" style="border:0;display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ========== よくある質問 ========== -->
+<section class="section section-alt" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">FAQ</span>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>初期費用はどれくらいかかりますか？</summary>
+        <div class="faq-answer">一般的に家賃の4〜6ヶ月分が目安です。敷金・礼金なしの物件や初期費用を抑えられるプランもございますので、ご予算に合わせてご提案いたします。</div>
+      </details>
+      <details class="faq-item">
+        <summary>LINEだけで相談できますか？</summary>
+        <div class="faq-answer">はい、LINEだけでのご相談も可能です。希望条件をお送りいただければ、条件に合う物件をご提案します。来店が必要な場合はその旨ご案内いたします。</div>
+      </details>
+      <details class="faq-item">
+        <summary>来店しないと物件紹介は受けられませんか？</summary>
+        <div class="faq-answer">いいえ、LINEやオンラインでの物件紹介も行っています。内見もオンラインで対応可能です。遠方からのお引っ越しの方も安心してご相談ください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>学生でも契約できますか？</summary>
+        <div class="faq-answer">はい、学生の方も多くご利用いただいています。保証会社を利用できる物件もございますので、親御様が保証人になれない場合もご相談ください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>保証人がいない場合でも相談できますか？</summary>
+        <div class="faq-answer">はい、保証会社を利用できる物件も多数ございます。保証人不要で契約できる物件をご案内しますので、お気軽にご相談ください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>内見予約はできますか？</summary>
+        <div class="faq-answer">はい、内見予約を受け付けています。即日内見も相談可能です。ご希望の日時と物件をお知らせください。</div>
+      </details>
+      <details class="faq-item">
+        <summary>どのエリアに対応していますか？</summary>
+        <div class="faq-answer">大阪市内を中心に、天王寺・阿倍野・なんば・梅田・西成・浪速区などに対応しています。通勤・通学先に合わせたエリアのご相談も可能です。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 物件詳細モーダル ========== -->
+<div class="pd-overlay" id="pdOverlay">
+  <div class="pd-modal">
+    <div class="pd-top-bar">
+      <button class="pd-back" id="pdClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        物件一覧に戻る
+      </button>
+    </div>
+
+    <!-- Gallery -->
+    <div class="pd-gallery">
+      <div class="pd-gallery-main" id="pdMainImg">
+        <div class="pd-gallery-main-img" style="background:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=500&fit=crop') center/cover no-repeat;"></div>
+        <span class="pd-gallery-label" id="pdGalleryLabel">外観</span>
+        <span class="pd-gallery-count">写真 1/5</span>
+      </div>
+      <div class="pd-gallery-thumbs">
+        <div class="pd-thumb active" data-idx="0" data-label="外観">
+          <div class="pd-thumb-img" style="background:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=120&h=80&fit=crop') center/cover no-repeat;"></div>
+          <span class="pd-thumb-label">外観</span>
+        </div>
+        <div class="pd-thumb" data-idx="1" data-label="居室">
+          <div class="pd-thumb-img" style="background:url('https://images.unsplash.com/photo-1628592102751-ba83b0314276?w=120&h=80&fit=crop') center/cover no-repeat;"></div>
+          <span class="pd-thumb-label">居室</span>
+        </div>
+        <div class="pd-thumb" data-idx="2" data-label="キッチン">
+          <div class="pd-thumb-img" style="background:url('https://images.unsplash.com/photo-1658288644949-4c09a9b30435?w=120&h=80&fit=crop') center/cover no-repeat;"></div>
+          <span class="pd-thumb-label">キッチン</span>
+        </div>
+        <div class="pd-thumb" data-idx="3" data-label="収納">
+          <div class="pd-thumb-img" style="background:url('https://images.unsplash.com/photo-1660150912348-9c1b47581e7b?w=120&h=80&fit=crop') center/cover no-repeat;"></div>
+          <span class="pd-thumb-label">収納</span>
+        </div>
+        <div class="pd-thumb" data-idx="4" data-label="周辺環境">
+          <div class="pd-thumb-img" style="background:url('https://images.unsplash.com/photo-1617160228916-76666f1683cc?w=120&h=80&fit=crop') center/cover no-repeat;"></div>
+          <span class="pd-thumb-label">周辺</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="pd-content">
+
+      <!-- Price & Name -->
+      <div class="pd-price-row">
+        <span class="pd-price">4.5<small>万円</small></span>
+        <span class="pd-mgmt">管理費 3,000円/月</span>
+      </div>
+      <div class="pd-name">グランメゾン天王寺</div>
+      <div class="pd-address">大阪府大阪市天王寺区　JR天王寺駅 徒歩6分</div>
+
+      <!-- 物件基本情報 -->
+      <div class="pd-card">
+        <div class="pd-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          物件概要
+        </div>
+        <table class="pd-info-table">
+          <tr><th>家賃</th><td>4.5万円</td></tr>
+          <tr><th>管理費</th><td>3,000円/月</td></tr>
+          <tr><th>敷金</th><td>なし</td></tr>
+          <tr><th>礼金</th><td>1ヶ月（45,000円）</td></tr>
+          <tr><th>間取り</th><td>1K</td></tr>
+          <tr><th>専有面積</th><td>25.3㎡</td></tr>
+          <tr><th>築年数</th><td>築5年（2020年築）</td></tr>
+          <tr><th>階数</th><td>3階 / 8階建</td></tr>
+          <tr><th>最寄駅</th><td>JR天王寺駅 徒歩6分<br>地下鉄御堂筋線 天王寺駅 徒歩8分</td></tr>
+          <tr><th>所在地</th><td>大阪府大阪市天王寺区悲田院町付近</td></tr>
+          <tr><th>入居時期</th><td>即入居相談可</td></tr>
+          <tr><th>仲介手数料</th><td>家賃0.5ヶ月分（税込）</td></tr>
+          <tr><th>保証会社</th><td>利用必須（初回保証料：月額50%）</td></tr>
+          <tr><th>取引態様</th><td>仲介</td></tr>
+        </table>
+      </div>
+
+      <!-- 初期費用目安 -->
+      <div class="pd-card">
+        <div class="pd-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          初期費用の目安
+        </div>
+        <table class="pd-cost-table">
+          <tr><td>前家賃（1ヶ月分）</td><td>45,000円</td></tr>
+          <tr><td>礼金（1ヶ月分）</td><td>45,000円</td></tr>
+          <tr><td>仲介手数料（0.5ヶ月+税）</td><td>24,750円</td></tr>
+          <tr><td>火災保険料（2年分）</td><td>15,000円</td></tr>
+          <tr><td>保証会社利用料（月額50%）</td><td>22,500円</td></tr>
+          <tr><td>鍵交換費用</td><td>16,500円</td></tr>
+          <tr class="pd-cost-total"><td>概算合計</td><td>約 168,750円</td></tr>
+        </table>
+        <div class="pd-cost-note">
+          ※ 実際の金額は契約条件や入居日により変動します。正確な初期費用はLINEでお気軽にご確認ください。日割り家賃が別途発生する場合があります。
+        </div>
+      </div>
+
+      <!-- 設備・条件 -->
+      <div class="pd-card">
+        <div class="pd-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+          設備・こだわり条件
+        </div>
+        <div class="pd-tags">
+          <span class="pd-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>オートロック</span>
+          <span class="pd-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/></svg>駅近（徒歩6分）</span>
+          <span class="pd-tag">🎓 学生向け</span>
+          <span class="pd-tag">室内洗濯機置き場</span>
+          <span class="pd-tag">バス・トイレ別</span>
+          <span class="pd-tag">エアコン付き</span>
+          <span class="pd-tag">宅配BOX</span>
+          <span class="pd-tag">敷金なし</span>
+          <span class="pd-tag">2口コンロ</span>
+          <span class="pd-tag">独立洗面台</span>
+          <span class="pd-tag">フローリング</span>
+          <span class="pd-tag">インターネット対応</span>
+        </div>
+      </div>
+
+      <!-- 周辺環境 -->
+      <div class="pd-card">
+        <div class="pd-card-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/></svg>
+          周辺環境
+        </div>
+        <div class="pd-nearby-grid">
+          <div class="pd-nearby-item">
+            <div class="pd-nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+            <div>コンビニ<br><span class="pd-nearby-dist">徒歩2分</span></div>
+          </div>
+          <div class="pd-nearby-item">
+            <div class="pd-nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
+            <div>スーパー<br><span class="pd-nearby-dist">徒歩5分</span></div>
+          </div>
+          <div class="pd-nearby-item">
+            <div class="pd-nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 12h20"/></svg></div>
+            <div>天王寺駅<br><span class="pd-nearby-dist">徒歩6分</span></div>
+          </div>
+          <div class="pd-nearby-item">
+            <div class="pd-nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div>ドラッグストア<br><span class="pd-nearby-dist">徒歩4分</span></div>
+          </div>
+          <div class="pd-nearby-item">
+            <div class="pd-nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+            <div>飲食店多数<br><span class="pd-nearby-dist">周辺充実</span></div>
+          </div>
+          <div class="pd-nearby-item">
+            <div class="pd-nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div>
+            <div>夜間の環境<br><span class="pd-nearby-dist">人通りあり</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="pd-cta-section">
+        <h3>この物件が気になったら</h3>
+        <p>空室状況や初期費用は変動するため、<br>最新情報はLINEでお気軽にご確認ください。</p>
+        <div class="pd-cta-buttons">
+          <a href="#line-consult" class="btn btn-primary" onclick="closePdModal()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+            この物件をLINEで相談
+          </a>
+          <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-outline" style="border-color:rgba(255,255,255,0.5);" onclick="closePdModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            内見予約する
+          </a>
+        </div>
+      </div>
+
+      <!-- Chat Link -->
+      <a href="#chat" class="pd-chat-link" onclick="closePdModal()">
+        <div class="pd-chat-link-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="pd-chat-link-text">
+          <strong>初期費用・必要書類・契約の流れ</strong>は、<br>ページ内の相談チャットでも確認できます。
+        </div>
+        <span class="pd-chat-link-arrow">›</span>
+      </a>
+
+      <!-- Disclaimer -->
+      <div class="pd-disclaimer">
+        ※ 本ページの掲載情報はデモンストレーション用です。実際の募集条件とは異なる場合があります。<br>
+        ※ 空室状況・初期費用は随時変動いたします。最新情報はLINEまたは店舗にてご確認ください。<br>
+        ※ 写真はイメージです。
+      </div>
+    </div>
+
+    <!-- Sticky CTA -->
+    <div class="pd-sticky-cta">
+      <a href="#line-consult" class="btn btn-green" onclick="closePdModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINE相談
+      </a>
+      <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-blue" onclick="closePdModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        内見予約
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 最終CTA ========== -->
+<section class="final-cta">
+  <div class="container final-cta-content">
+    <h2>お部屋探し、<br>まずは気軽に相談してみませんか？</h2>
+    <p>LINEで希望条件を送るだけ。スタッフが一緒にお部屋を探します。</p>
+    <div class="final-cta-buttons">
+      <a href="#line-consult" class="btn btn-primary" style="min-width:220px;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596a.629.629 0 01-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63.349 0 .631.285.631.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.349 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで相談する
+      </a>
+      <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-outline" style="min-width:220px;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        来店・内見予約
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== Footer ========== -->
+<footer class="footer">
+  <!-- Footer CTA -->
+  <div class="footer-cta-bar">
+    <div class="container">
+      <h3>物件のこと、費用のこと、<br>まずは気軽にご相談ください。</h3>
+      <p>来店前でもLINEで相談OK。スタッフが丁寧に対応します。</p>
+      <div class="footer-cta-btns">
+        <a href="#line-consult" class="btn btn-primary" style="min-width:200px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+          LINEで相談する
+        </a>
+        <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-outline" style="min-width:200px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          来店・内見予約
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Main -->
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <div class="footer-brand-logo">
+            <div class="footer-brand-logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="footer-brand-name">くらしリンク不動産</span>
+          </div>
+          <div class="footer-brand-desc">大阪市内の賃貸探しなら、くらしリンク不動産へ。初めての一人暮らしもLINEで気軽に相談できます。</div>
+          <div class="footer-brand-info">
+            〒543-0055 大阪府大阪市天王寺区悲田院町10-39 天王寺ビル2F<br>
+            TEL: <a href="tel:06-6771-8835" style="color:rgba(255,255,255,0.6);">06-6771-8835</a><br>
+            営業時間 10:00〜19:00（水曜定休）
+          </div>
+        </div>
+
+        <!-- Nav Links -->
+        <div class="footer-nav">
+          <div class="footer-nav-title">サイトマップ</div>
+          <div class="footer-nav-list">
+            <a href="#properties">物件情報</a>
+            <a href="#listing">物件一覧</a>
+            <a href="#service">サービス</a>
+            <a href="#guide">部屋探しガイド</a>
+            <a href="#voices">お客様の声</a>
+            <a href="#shop">店舗情報</a>
+            <a href="#faq">よくある質問</a>
+          </div>
+        </div>
+
+        <!-- Contact & Legal -->
+        <div class="footer-nav">
+          <div class="footer-nav-title">お問い合わせ</div>
+          <div class="footer-nav-list">
+            <a href="#line-consult">LINE相談</a>
+            <a href="https://forms.gle/LvaRf9ssZQVWDpLaA">来店・内見予約</a>
+            <a href="#chat">チャット相談</a>
+            <a href="tel:06-6771-8835">電話で相談</a>
+            <a href="#">プライバシーポリシー</a>
+            <a href="#">利用規約</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          大阪府知事（1）第63521号｜公益社団法人 全国宅地建物取引業協会 会員｜取引態様：仲介
+        </div>
+        <div class="footer-copy">&copy; 2025 くらしリンク不動産 All Rights Reserved.</div>
+      </div>
+      <div class="footer-portfolio-note">
+        ※ 本サイトに掲載している物件情報・会社情報はポートフォリオ制作用の架空情報です。実在の物件・募集条件とは異なります。空室状況・初期費用は変動する場合があります。
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ========== Fixed Bottom CTA (Mobile) ========== -->
+<div class="fixed-bottom" id="fixedBottom">
+  <!-- LINE URLをここに差し込んでください -->
+  <a href="#line-consult" class="btn btn-green">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    LINE相談
+  </a>
+  <a href="https://forms.gle/LvaRf9ssZQVWDpLaA" class="btn btn-navy">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    内見・来店予約
+  </a>
+</div>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+const header = document.getElementById('header');
+
+hamburger.addEventListener('click', () => { mobileNav.classList.toggle('open'); });
+mobileNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => { mobileNav.classList.remove('open'); });
+});
+window.addEventListener('scroll', () => { header.classList.toggle('scrolled', window.scrollY > 10); });
+
+document.querySelectorAll('.search-tag').forEach(tag => {
+  tag.addEventListener('click', () => { tag.classList.toggle('active'); });
+});
+
+document.querySelectorAll('.listing-view-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.listing-view-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+
+// ========== Search Filter ==========
+const listingCards = document.querySelectorAll('.listing-card');
+const listingCountEl = document.querySelector('.listing-count strong');
+const searchSelects = document.querySelectorAll('.search-box select');
+
+function runSearchFilter() {
+  const selects = document.querySelectorAll('.search-box select');
+  const areaVal = selects[0].value;
+  const rentVal = selects[1].value;
+  const layoutVal = selects[2].value;
+  const walkVal = selects[3].value;
+  const activeTags = Array.from(document.querySelectorAll('.search-tag.active')).map(t => t.textContent);
+
+  const rentLimit = parseInt(rentVal.replace(/[^0-9]/g,'')) || 999;
+  const walkLimit = parseInt(walkVal.replace(/[^0-9]/g,'')) || 999;
+
+  let count = 0;
+  listingCards.forEach(card => {
+    const name = card.querySelector('.listing-card-name')?.textContent || '';
+    const specs = card.querySelector('.listing-card-specs')?.textContent || '';
+    const rent = parseFloat(card.querySelector('.listing-card-rent')?.textContent) || 0;
+    const tags = Array.from(card.querySelectorAll('.listing-card-tag')).map(t => t.textContent);
+    const walkMatch = specs.match(/徒歩(\d+)分/);
+    const walkMin = walkMatch ? parseInt(walkMatch[1]) : 99;
+    const layoutText = specs.split('/')[0]?.trim() || '';
+
+    let show = true;
+    if (areaVal !== 'エリアを選択') {
+      const areaKeywords = {'天王寺・阿倍野':['天王寺','阿倍野','昭和町','南田辺'],'なんば・浪速区':['なんば','新今宮'],'梅田・北区':['梅田'],'西成区':['新今宮','西成'],'東住吉・平野':['南田辺','平野']};
+      const keys = areaKeywords[areaVal] || [];
+      if (keys.length && !keys.some(k => specs.includes(k) || name.includes(k))) show = false;
+    }
+    if (rent > rentLimit) show = false;
+    if (layoutVal !== '指定なし' && layoutVal !== '' && !layoutText.includes(layoutVal === 'ワンルーム' ? 'ワンルーム' : layoutVal === '1R' ? '1R' : layoutVal)) {
+      if (layoutVal === 'ワンルーム' && !layoutText.includes('1R') && !layoutText.includes('ワンルーム')) show = false;
+      else if (layoutVal !== 'ワンルーム' && !layoutText.includes(layoutVal)) show = false;
+    }
+    if (walkMin > walkLimit) show = false;
+    if (activeTags.length > 0) {
+      const hasTag = activeTags.some(at => tags.some(t => t.includes(at) || at.includes(t)));
+      if (!hasTag) show = false;
+    }
+    card.style.display = show ? '' : 'none';
+    if (show) count++;
+  });
+  if (listingCountEl) listingCountEl.textContent = count;
+}
+
+document.querySelector('.search-btn-row .btn-navy')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  runSearchFilter();
+  document.getElementById('listing').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+// ========== Property Detail Data ==========
+const propertyData = {
+  'グランメゾン天王寺': {
+    price:'4.5', mgmt:'3,000', name:'グランメゾン天王寺', address:'大阪府大阪市天王寺区　JR天王寺駅 徒歩6分',
+    info:[['家賃','4.5万円'],['管理費','3,000円/月'],['敷金','なし'],['礼金','1ヶ月（45,000円）'],['間取り','1K'],['専有面積','25.3㎡'],['築年数','築5年（2021年築）'],['階数','3階 / 8階建'],['最寄駅','JR天王寺駅 徒歩6分'],['所在地','大阪府大阪市天王寺区悲田院町付近'],['入居時期','即入居相談可'],['仲介手数料','家賃0.5ヶ月分（税込）'],['保証会社','利用必須（初回保証料：月額50%）'],['取引態様','仲介']],
+    costs:[['前家賃（1ヶ月分）','45,000円'],['礼金（1ヶ月分）','45,000円'],['仲介手数料（0.5ヶ月+税）','24,750円'],['火災保険料（2年分）','15,000円'],['保証会社利用料（月額50%）','22,500円'],['鍵交換費用','16,500円']],
+    costTotal:'約 168,750円',
+    tags:['オートロック','駅近（徒歩6分）','学生向け','室内洗濯機置き場','バス・トイレ別','エアコン付き','宅配BOX','敷金なし','2口コンロ','独立洗面台','フローリング','インターネット対応'],
+    nearby:[['コンビニ','徒歩2分'],['スーパー','徒歩5分'],['天王寺駅','徒歩6分'],['ドラッグストア','徒歩4分'],['飲食店多数','周辺充実'],['夜間の環境','人通りあり']],
+    bg:"url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=500&fit=crop') center/cover no-repeat"
+  },
+  'リヴェール阿倍野': {
+    price:'5.2', mgmt:'5,000', name:'リヴェール阿倍野', address:'大阪府大阪市阿倍野区　地下鉄阿倍野駅 徒歩4分',
+    info:[['家賃','5.2万円'],['管理費','5,000円/月'],['敷金','なし'],['礼金','なし'],['間取り','1K'],['専有面積','28.1㎡'],['築年数','築3年（2023年築）'],['階数','7階 / 11階建'],['最寄駅','地下鉄谷町線 阿倍野駅 徒歩4分'],['所在地','大阪府大阪市阿倍野区阿倍野筋付近'],['入居時期','即入居相談可'],['仲介手数料','家賃0.5ヶ月分（税込）'],['保証会社','利用必須（初回保証料：月額50%）'],['取引態様','仲介']],
+    costs:[['前家賃（1ヶ月分）','52,000円'],['仲介手数料（0.5ヶ月+税）','28,600円'],['火災保険料（2年分）','15,000円'],['保証会社利用料（月額50%）','26,000円'],['鍵交換費用','16,500円']],
+    costTotal:'約 138,100円',
+    tags:['敷金礼金なし','新社会人向け','宅配BOX','オートロック','バス・トイレ別','エアコン付き','独立洗面台','浴室乾燥機','フローリング','インターネット無料'],
+    nearby:[['コンビニ','徒歩1分'],['スーパー','徒歩4分'],['阿倍野駅','徒歩4分'],['病院','徒歩6分'],['飲食店','周辺充実'],['夜間の環境','街灯多い']],
+    bg:"url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=500&fit=crop') center/cover no-repeat"
+  },
+  'コーポ南田辺': {
+    price:'3.8', mgmt:'2,000', name:'コーポ南田辺', address:'大阪府大阪市東住吉区　JR南田辺駅 徒歩3分',
+    info:[['家賃','3.8万円'],['管理費','2,000円/月'],['敷金','1ヶ月（38,000円）'],['礼金','なし'],['間取り','ワンルーム'],['専有面積','20.5㎡'],['築年数','築12年（2014年築）'],['階数','2階 / 4階建'],['最寄駅','JR南田辺駅 徒歩3分'],['所在地','大阪府大阪市東住吉区南田辺付近'],['入居時期','即入居相談可'],['仲介手数料','家賃1ヶ月分（税込）'],['保証会社','利用必須（初回保証料：月額50%）'],['取引態様','仲介']],
+    costs:[['前家賃（1ヶ月分）','38,000円'],['敷金（1ヶ月分）','38,000円'],['仲介手数料（1ヶ月+税）','41,800円'],['火災保険料（2年分）','15,000円'],['保証会社利用料（月額50%）','19,000円'],['鍵交換費用','16,500円']],
+    costTotal:'約 168,300円',
+    tags:['家賃4万以下','学生向け','家具家電付き','駅近（徒歩3分）','エアコン付き','室内洗濯機置き場','フローリング','ガスコンロ対応'],
+    nearby:[['コンビニ','徒歩2分'],['スーパー','徒歩6分'],['南田辺駅','徒歩3分'],['公園','徒歩5分'],['学校周辺','大学近い'],['夜間の環境','住宅街で静か']],
+    bg:"url('https://images.unsplash.com/photo-1585128792103-0b591f96512e?w=800&h=500&fit=crop') center/cover no-repeat"
+  }
+};
+
+const pdOverlay = document.getElementById('pdOverlay');
+
+function openPdModal(propName) {
+  const data = propertyData[propName] || propertyData['グランメゾン天王寺'];
+  const mainImg = document.querySelector('.pd-gallery-main-img');
+  mainImg.style.background = data.bg;
+  document.querySelector('.pd-price').innerHTML = data.price + '<small>万円</small>';
+  document.querySelector('.pd-mgmt').textContent = '管理費 ' + data.mgmt + '円/月';
+  document.querySelector('.pd-name').textContent = data.name;
+  document.querySelector('.pd-address').textContent = data.address;
+
+  const infoTable = document.querySelector('.pd-info-table');
+  infoTable.innerHTML = data.info.map(([th,td]) => '<tr><th>'+th+'</th><td>'+td+'</td></tr>').join('');
+
+  const costTable = document.querySelector('.pd-cost-table');
+  costTable.innerHTML = data.costs.map(([td1,td2]) => '<tr><td>'+td1+'</td><td>'+td2+'</td></tr>').join('') +
+    '<tr class="pd-cost-total"><td>概算合計</td><td>'+data.costTotal+'</td></tr>';
+
+  document.querySelector('.pd-tags').innerHTML = data.tags.map(t => '<span class="pd-tag">'+t+'</span>').join('');
+
+  const nearbyIcons = ['<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>','<circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>','<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 12h20"/>','<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>','<path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/>','<path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>'];
+  const nearbyGrid = document.querySelector('.pd-nearby-grid');
+  nearbyGrid.innerHTML = data.nearby.map((n,i) =>
+    '<div class="pd-nearby-item"><div class="pd-nearby-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+nearbyIcons[i%6]+'</svg></div><div>'+n[0]+'<br><span class="pd-nearby-dist">'+n[1]+'</span></div></div>'
+  ).join('');
+
+  pdOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  pdOverlay.scrollTop = 0;
+}
+
+function closePdModal() {
+  pdOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('pdClose').addEventListener('click', closePdModal);
+pdOverlay.addEventListener('click', (e) => { if (e.target === pdOverlay) closePdModal(); });
+
+const thumbs = document.querySelectorAll('.pd-thumb');
+const galleryLabel = document.getElementById('pdGalleryLabel');
+const galleryCount = document.querySelector('.pd-gallery-count');
+const thumbBgs = [
+  "url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=500&fit=crop') center/cover no-repeat",
+  "url('https://images.unsplash.com/photo-1628592102751-ba83b0314276?w=800&h=500&fit=crop') center/cover no-repeat",
+  "url('https://images.unsplash.com/photo-1658288644949-4c09a9b30435?w=800&h=500&fit=crop') center/cover no-repeat",
+  "url('https://images.unsplash.com/photo-1660150912348-9c1b47581e7b?w=800&h=500&fit=crop') center/cover no-repeat",
+  "url('https://images.unsplash.com/photo-1617160228916-76666f1683cc?w=800&h=500&fit=crop') center/cover no-repeat"
+];
+thumbs.forEach((t, i) => {
+  t.addEventListener('click', () => {
+    thumbs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    document.querySelector('.pd-gallery-main-img').style.background = thumbBgs[i];
+    galleryLabel.textContent = t.dataset.label;
+    galleryCount.textContent = '写真 ' + (i+1) + '/5';
+  });
+});
+
+// ========== Condition Hearing ==========
+const hearingForm = document.getElementById('hearingForm');
+const hearingResult = document.getElementById('hearingResult');
+let currentHStep = 1;
+
+function hearingNext(step) {
+  currentHStep = step;
+  hearingForm.querySelectorAll('.hearing-step').forEach(s => s.classList.remove('active'));
+  hearingForm.querySelector('.hearing-step[data-step="'+step+'"]').classList.add('active');
+  hearingForm.querySelectorAll('.hearing-step-dot').forEach(d => {
+    const ds = parseInt(d.dataset.step);
+    d.classList.remove('active','done');
+    if (ds === step) d.classList.add('active');
+    else if (ds < step) d.classList.add('done');
+  });
+  hearingForm.querySelectorAll('.hearing-step-line').forEach((l, i) => {
+    l.classList.toggle('done', i < step - 1);
+  });
+  hearingForm.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+document.querySelectorAll('#hTimingTags .hearing-btn-tag, #hStatusTags .hearing-btn-tag').forEach(tag => {
+  tag.addEventListener('click', () => {
+    tag.parentElement.querySelectorAll('.hearing-btn-tag').forEach(t => t.classList.remove('selected'));
+    tag.classList.add('selected');
+  });
+});
+document.querySelectorAll('#hFeatureTags .hearing-btn-tag').forEach(tag => {
+  tag.addEventListener('click', () => { tag.classList.toggle('selected'); });
+});
+
+const matchProperties = [
+  { name:'グランメゾン天王寺', spec:'1K / 25.3㎡ / 築5年', station:'天王寺駅 徒歩6分', price:'4.5万円', area:['天王寺・阿倍野'], rent:4.5 },
+  { name:'リヴェール阿倍野', spec:'1K / 28.1㎡ / 築3年', station:'阿倍野駅 徒歩4分', price:'5.2万円', area:['天王寺・阿倍野'], rent:5.2 },
+  { name:'コーポ南田辺', spec:'1R / 20.5㎡ / 築12年', station:'南田辺駅 徒歩3分', price:'3.8万円', area:['天王寺・阿倍野','東住吉・平野'], rent:3.8 },
+  { name:'アーバンハイツなんば', spec:'1K / 26.8㎡ / 築6年', station:'なんば駅 徒歩8分', price:'5.8万円', area:['なんば・浪速区'], rent:5.8 },
+  { name:'メゾン梅田北', spec:'1K / 24.2㎡ / 築4年', station:'梅田駅 徒歩10分', price:'6.1万円', area:['梅田・北区'], rent:6.1 },
+  { name:'ハイツ昭和町', spec:'1R / 19.8㎡ / 築10年', station:'昭和町駅 徒歩5分', price:'4.2万円', area:['天王寺・阿倍野'], rent:4.2 },
+  { name:'セレーノ玉造', spec:'1K / 23.5㎡ / 築8年', station:'玉造駅 徒歩7分', price:'5.0万円', area:['その他 大阪市内'], rent:5.0 },
+  { name:'ライフステージ新今宮', spec:'1R / 18.2㎡ / 築11年', station:'新今宮駅 徒歩5分', price:'4.0万円', area:['西成区','なんば・浪速区'], rent:4.0 },
+];
+
+function calcInitialCost(rentNum) {
+  const r = rentNum * 10000;
+  const deposit = 0;
+  const keyMoney = r;
+  const broker = Math.round(r * 0.5 * 1.1);
+  const insurance = 15000;
+  const guarantor = Math.round(r * 0.5);
+  const keyChange = 16500;
+  const total = r + keyMoney + broker + insurance + guarantor + keyChange;
+  return { items:[
+    ['前家賃（1ヶ月分）', r.toLocaleString()+'円'],
+    ['礼金（1ヶ月分）', r.toLocaleString()+'円'],
+    ['仲介手数料（0.5ヶ月+税）', broker.toLocaleString()+'円'],
+    ['火災保険料（2年分）', insurance.toLocaleString()+'円'],
+    ['保証会社利用料（月額50%）', guarantor.toLocaleString()+'円'],
+    ['鍵交換費用', keyChange.toLocaleString()+'円'],
+  ], total: '約 '+total.toLocaleString()+'円' };
+}
+
+function hearingSubmit() {
+  const area = document.getElementById('hArea').value;
+  const rent = document.getElementById('hRent').value;
+  const layout = document.getElementById('hLayout').value;
+  const walk = document.getElementById('hWalk').value;
+  const timingSel = document.querySelector('#hTimingTags .selected');
+  const timing = timingSel ? timingSel.dataset.val : '';
+  const statusSel = document.querySelector('#hStatusTags .selected');
+  const status = statusSel ? statusSel.dataset.val : '';
+  const features = Array.from(document.querySelectorAll('#hFeatureTags .selected')).map(t=>t.dataset.val);
+  const note = document.getElementById('hNote').value.trim();
+
+  if (!area || !rent) {
+    alert('希望エリアと家賃上限を選択してください。');
+    if (!area) hearingNext(1);
+    return;
+  }
+
+  const list = document.getElementById('hearingResultList');
+  list.innerHTML = '';
+  const rows = [['エリア',area],['家賃上限',rent],['間取り',layout||'指定なし'],['駅徒歩',walk||'指定なし'],['入居時期',timing||'未定'],['ご状況',status||'未選択']];
+  rows.forEach(([label,val]) => {
+    list.innerHTML += '<div class="hearing-result-row"><dt>'+label+'</dt><dd>'+val+'</dd></div>';
+  });
+  if (features.length > 0) {
+    list.innerHTML += '<div class="hearing-result-row"><dt>こだわり</dt><dd><div class="hearing-result-tags">'+features.map(f=>'<span class="hearing-result-tag">'+f+'</span>').join('')+'</div></dd></div>';
+  }
+  if (note) {
+    list.innerHTML += '<div class="hearing-result-row"><dt>ご要望</dt><dd>'+note.replace(/</g,'&lt;').replace(/>/g,'&gt;')+'</dd></div>';
+  }
+
+  // Cost simulator
+  const rentNum = parseInt(rent.replace(/[^0-9]/g,'')) || 5;
+  const costEl = document.getElementById('hearingCostSim');
+  if (rent !== '相場が分からない') {
+    const cost = calcInitialCost(rentNum);
+    costEl.style.display = '';
+    costEl.innerHTML = '<div class="hearing-result-title" style="margin-top:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg> 初期費用シミュレーション（'+rent+'の場合）</div>'+
+      '<table class="pd-cost-table" style="width:100%;margin-top:8px;">'+cost.items.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>').join('')+
+      '<tr class="pd-cost-total"><td>概算合計</td><td>'+cost.total+'</td></tr></table>'+
+      '<p style="font-size:12px;color:var(--gray-500);margin-top:8px;">※ 敷金なし・礼金1ヶ月の物件を想定した概算です。物件により異なります。</p>';
+  } else {
+    costEl.style.display = 'none';
+  }
+
+  // Match properties
+  const matched = matchProperties.filter(p => {
+    if (area && area !== 'まだ決まっていない' && !p.area.includes(area)) return false;
+    if (rent !== '相場が分からない' && p.rent > rentNum) return false;
+    return true;
+  }).slice(0, 4);
+
+  const matchContainer = document.getElementById('hearingMatchCards');
+  const matchSection = document.getElementById('hearingMatch');
+  if (matched.length > 0) {
+    matchSection.style.display = '';
+    matchContainer.innerHTML = matched.map(p =>
+      '<div class="hearing-match-card" onclick="openPdModal(\''+p.name+'\')">'+
+        '<div class="hearing-match-img" style="background:linear-gradient(135deg,var(--gray-200),var(--gray-100));font-size:10px;color:var(--gray-400);display:flex;align-items:center;justify-content:center;">PHOTO</div>'+
+        '<div class="hearing-match-info">'+
+          '<div class="hearing-match-name">'+p.name+'</div>'+
+          '<div class="hearing-match-spec">'+p.station+'</div>'+
+          '<div class="hearing-match-price">'+p.price+'</div>'+
+        '</div></div>'
+    ).join('');
+  } else {
+    matchSection.style.display = 'none';
+  }
+
+  hearingForm.style.display = 'none';
+  hearingResult.classList.add('active');
+  document.getElementById('hearing').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function hearingEdit() {
+  hearingResult.classList.remove('active');
+  hearingForm.style.display = '';
+  hearingNext(1);
+}
+</script>
+
+<script>
+ window.difyChatbotConfig = {
+  token: 'PMKMpt5h4zk0eVrl',
+  inputs: {},
+  systemVariables: {},
+  userVariables: {},
+ }
+</script>
+<script
+ src="https://udify.app/embed.min.js"
+ id="PMKMpt5h4zk0eVrl"
+ defer>
+</script>
+<style>
+  #dify-chatbot-bubble-button {
+    background-color: #1C64F2 !important;
+    bottom: 80px !important;
+    right: 16px !important;
+    z-index: 2147483647 !important;
+  }
+  #dify-chatbot-bubble-window {
+    width: 24rem !important;
+    height: 40rem !important;
+    bottom: 140px !important;
+    right: 16px !important;
+  }
+</style>
+
+</body>
+</html>
